@@ -55,8 +55,8 @@ h3 { font-size: 1.3rem; font-weight: 600; }
 
 /* preloader: the website stays behind, dimmed and blurred; the logo plays on top of it */
 .preloader { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; pointer-events: all; }
-.pl-dim { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(6, 30, 18, .58), rgba(3, 14, 8, .82));
-  -webkit-backdrop-filter: blur(14px) saturate(.85); backdrop-filter: blur(14px) saturate(.85); }
+.pl-dim { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(6, 30, 18, .38), rgba(3, 14, 8, .68));
+  -webkit-backdrop-filter: blur(5px) saturate(.9); backdrop-filter: blur(5px) saturate(.9); } /* light enough that the home plate shows through */
 .pl-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 5.5vh, 52px); width: min(480px, 78vw); }
 .pl-float { position: relative; width: 100%; }
 .pl-float.is-idle { animation: pl-float 4s ease-in-out infinite; }
@@ -72,7 +72,7 @@ h3 { font-size: 1.3rem; font-weight: 600; }
   -webkit-mask: url(/logo.png) center / 100% 100% no-repeat; mask: url(/logo.png) center / 100% 100% no-repeat; }
 /* thin brand line under the logo; a light runs along it while the page loads (CSS, so it keeps moving
    even while the browser is busy building the page) */
-.pl-line { position: relative; display: block; width: min(150px, 34%); height: 2px; border-radius: 2px; overflow: hidden;
+.pl-line { position: relative; display: block; visibility: hidden; /* shown by Preloader.jsx, never before the logo */ width: min(150px, 34%); height: 2px; border-radius: 2px; overflow: hidden;
   background: linear-gradient(90deg, var(--blue), var(--green), var(--orange)); opacity: .9; will-change: transform, opacity; }
 .pl-line::after { content: ''; position: absolute; inset: 0; width: 40%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent);

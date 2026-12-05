@@ -3,10 +3,10 @@
 // pages inside the site does not reload, so it does not play again then.
 //
 // Order of a page load:
-//   1. the logo intro plays while the main thread is free          -> markIntroDone()
-//   2. heavy work starts (3D scene build + shader compile) behind the logo; it calls holdLoader()
-//      first and the returned release() when it is ready
-//   3. the loader leaves once nothing holds it                       -> markLoaderDone()
+//   1. heavy work (home 3D scene build + shader compile) runs on the first render, so the plate is
+//      already behind the loader; it calls holdLoader() first and the returned release() when ready
+//   2. the logo intro plays once the main thread is free              -> markIntroDone()
+//   3. the loader leaves once nothing holds it                        -> markLoaderDone()
 let introDone = false;
 let done = false;
 let holds = 0;

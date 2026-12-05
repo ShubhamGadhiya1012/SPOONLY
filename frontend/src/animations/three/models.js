@@ -787,7 +787,7 @@ export function makeKit(mobile = false) {
     sectionLiquid(g, backL, 0.17, liquidMat(liquidTex('dal', '#D9A024', '#F3C64A', [['#4A2408', 70, 1.1], ['#A3290C', 30, 1.0]])));
     herbs(g, 9, (o) => { let x; let z; do { x = -1.3 + rnd() * 0.9; z = -1.2 + rnd() * 1.0; } while (!backL(x, z) || g.userData.depthAt(x, z) < 0.14); o.position.set(x, 0.175, z); });
     // paneer butter masala: orange gravy with a cream swirl
-    sectionLiquid(g, backM, 0.165, liquidMat(liquidTex('gravy', '#B8401A', '#E5762E', [['#F6E2C2', 18, 1.6], ['#5A1806', 40, 0.9]])));
+    sectionLiquid(g, backM, 0.165, liquidMat(liquidTex('gravy', '#A8361A', '#D4652A', [['#F6E2C2', 18, 1.6], ['#5A1806', 40, 0.9]])));
     [[-0.12, -0.5], [0.14, -0.62], [-0.05, -0.86], [0.16, -0.95], [-0.2, -0.72], [0.03, -0.36]].forEach(([x, z], i) => {
       const o = new THREE.Mesh(paneerGeo, paneerMat);
       o.position.set(x, 0.16, z); o.rotation.set(0.12 * ((i % 3) - 1), i * 0.9, 0.1 * ((i % 2) - 0.5)); g.add(o);
@@ -802,6 +802,17 @@ export function makeKit(mobile = false) {
     });
     const onion = new THREE.MeshPhysicalMaterial({ color: '#EBC8DA', roughness: 0.25, clearcoat: 0.8, transmission: 0 });
     [[0.8, -0.55, 0.085], [0.95, -0.8, 0.07], [0.68, -0.58, 0.06]].forEach(([x, z, r], i) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 32), onion); o.rotation.x = Math.PI / 2 + 0.15; o.position.set(x, f(x, z) + 0.09 + i * 0.02, z); g.add(o); });
+    // lemon slice and a green chilli, as served with a thali
+    const lem = foodMat(sliceTex('lemon', '#F6E58A', '#E9C21C', 88), 0.3, { clearcoat: 0.7 });
+    const ls = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.025, 32), [foodMat(null, 0.45, { color: '#E9C21C' }), lem, lem]);
+    ls.position.set(1.05, f(1.05, -0.62) + 0.1, -0.62); ls.rotation.set(0.35, 0, -0.25); g.add(ls);
+    const chC = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.26, 0, 0.02), new THREE.Vector3(-0.08, 0.012, -0.015), new THREE.Vector3(0.1, 0.008, 0.01), new THREE.Vector3(0.24, -0.006, 0.05)]);
+    const chGeo = new THREE.TubeGeometry(chC, 24, 0.024, 10, false);
+    { const p = chGeo.attributes.position; const v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const t = Math.min(1, Math.max(0, (v.x + 0.26) / 0.5)); const k = t > 0.75 ? 1 - (t - 0.75) * 3.2 : 1; v.y = (v.y - chC.getPoint(t).y) * k + chC.getPoint(t).y; v.z = (v.z - chC.getPoint(t).z) * k + chC.getPoint(t).z; p.setXYZ(i, v.x, v.y, v.z); } chGeo.computeVertexNormals(); }
+    const chilli = new THREE.Mesh(chGeo, foodMat(null, 0.28, { color: '#2F7A1E', clearcoat: 0.9, clearcoatRoughness: 0.15 }));
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.07, 8), foodMat(null, 0.6, { color: '#6B7A2A' }));
+    stem.rotation.z = Math.PI / 2; stem.position.set(-0.29, 0, 0.02); chilli.add(stem);
+    chilli.position.set(0.8, f(0.8, -0.28) + 0.06, -0.28); chilli.rotation.set(0, 0.35, 0.05); g.add(chilli);
     // rice (real grains) with a coriander leaf, two rotis leaning on each other
     const rice = grainMound(0.5, 0.42, 0.27, 1100, ['#FFFFFF', '#FFFCF4', '#FBF6EA', '#FFFFFF'], ['#F2ECDD', '#FFFFFF']);
     rice.position.set(-0.52, f(-0.52, 0.68) - 0.01, 0.68); g.add(rice);
@@ -840,12 +851,36 @@ export function makeKit(mobile = false) {
   };
 
   // ---------- plain round plate (6 / 7 / 9 / 10 / 11 / 12 inch, as in the catalogue) ----------
-  // flat centre, curved wall, a small raised ring, then a wide flat rim. Thin pulp shell.
+  // flat centre, curved wall, a raised bead ring, then a wide flat rim with a rolled edge. Thin pulp shell.
+  // Depth follows the catalogue (12 inch: 302 mm wide, 24 mm deep). Soft shading is baked into vertex
+  // colours (darker in the crease at the foot of the wall and inside the bead ring), so the shape reads
+  // even under bright light instead of turning into a flat white disc.
+  let rpMat = null;
+  const roundPlateMat = () => rpMat || (rpMat = mat('#F0EEE7', 0.82, {
+    clearcoat: 0, envMapIntensity: 0.62, vertexColors: true, bumpMap: fibreTex(), bumpScale: 0.012,
+  }));
   const roundPlate = (m) => {
-    const top = [[0, 0.035], [0.88, 0.035], [0.97, 0.045], [1.05, 0.085], [1.12, 0.15], [1.17, 0.2], [1.21, 0.222], [1.25, 0.218], [1.29, 0.21], [1.42, 0.222], [1.5, 0.234], [1.535, 0.228], [1.545, 0.212]];
-    const T = 0.026;
-    const under = top.slice(0, -1).reverse().map(([r, y]) => [Math.max(r - 0.004, 0), y - T]);
-    return lathe([...top, ...under], m);
+    const top = [
+      [0, 0.03], [0.6, 0.03], [0.86, 0.032], [0.93, 0.04], [0.99, 0.06], [1.04, 0.095], [1.09, 0.14], [1.13, 0.185],
+      [1.17, 0.218], [1.2, 0.236], [1.23, 0.245], [1.26, 0.243], [1.29, 0.232], [1.32, 0.228], [1.4, 0.234],
+      [1.47, 0.243], [1.51, 0.252], [1.535, 0.255], [1.55, 0.248], [1.556, 0.232],
+    ];
+    const T = 0.024;
+    const under = top.slice(0, -1).reverse().map(([r, y]) => [Math.max(r - 0.006, 0), y - T]);
+    const mesh = lathe([...top, ...under], m && m.isMaterial ? m : roundPlateMat());
+    const g = mesh.geometry;
+    const pos = g.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    const dip = (r, c, w, k) => k * Math.exp(-(((r - c) / w) ** 2));
+    for (let i = 0; i < pos.count; i += 1) {
+      const r = Math.hypot(pos.getX(i), pos.getZ(i));
+      // 1 = full colour; crease at the wall foot, shade inside the bead ring, slight light lift on the rim
+      let v = 1 - dip(r, 0.95, 0.08, 0.16) - dip(r, 1.12, 0.06, 0.06) - dip(r, 1.3, 0.035, 0.1) - dip(r, 0, 0.9, 0.04);
+      if (r > 1.33) v += 0.02;
+      colors[i * 3] = colors[i * 3 + 1] = colors[i * 3 + 2] = Math.min(1, v);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    return mesh;
   };
 
   // ---------- cutlery: flat paper pulp, lying in the x/y plane, length along y, centred ----------
@@ -976,7 +1011,78 @@ export function makeKit(mobile = false) {
     return new THREE.Group().add(new THREE.Mesh(ext(s, 0.034), m));
   };
 
-  return { mat, pulp, paper, platePulp, lathe, box, plate, ribs, compartment, photoCompartment, bowl, dona, cup, ripple, double, glass, clamshell, spoon, fork, knife, iceSpoon, tray: trayPlain, roundPlate, fillThali, tissue, liquidTex, liquidMat };
+  // ---------- restaurant table (the "Why SPOONLY" table scene) ----------
+  // round dark-walnut table top, varnished: warped grain lines along one direction, darker pores,
+  // a satin clear coat that catches the studio light. Top surface at y = 0, thickness th below it.
+  const woodTex = () => cached('wood', () => {
+    const n = makeNoise(53); const m = makeNoise(71);
+    const dark = hex('#2E1A0E'); const mid = hex('#5A3519'); const light = hex('#8A5A30');
+    return toTex(shade(S_TEX, (x, y) => {
+      const warp = n(x, y, 4, 2) * 0.55;
+      const g = 0.5 + 0.5 * Math.sin((y + warp) * Math.PI * 2 * 14); // grain lines
+      const fine = m(x * 0.25, y * 4, 3, 16); // long fine streaks along the grain
+      let c = mix3(dark, mid, g * 0.8 + fine * 0.3);
+      c = mix3(c, light, Math.max(0, n(x * 0.5, y, 3, 3) - 0.55) * 1.4); // lighter heartwood patches
+      if (fine < 0.32) c = mix3(c, dark, (0.32 - fine) * 2.2); // pores
+      return c;
+    }));
+  });
+  const woodTable = (r = 4, th = 0.2) => {
+    const t = woodTex();
+    const top = new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.22, bumpMap: t, bumpScale: 0.006, envMapIntensity: 0.9 });
+    const edge = new THREE.MeshPhysicalMaterial({ map: t, color: '#8C7A6A', roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+    const g = new THREE.Group();
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.99, th, mobile ? 64 : 120), [edge, top, edge]);
+    slab.position.y = -th / 2;
+    g.add(slab);
+    // soft rounded lip on the top edge
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(r - 0.015, 0.02, 8, mobile ? 64 : 120), edge);
+    lip.rotation.x = Math.PI / 2; lip.position.y = -0.02;
+    g.add(lip);
+    return g;
+  };
+  // woven rattan charger under the thali: concentric rows of cane crossed by spokes (basket weave)
+  const chargerTex = () => cached('charger', () => {
+    const n = makeNoise(29);
+    const cane = hex('#C9A066'); const shadow = hex('#7A5428'); const hi = hex('#E3C28C');
+    return toTex(shade(S_TEX, (x, y) => {
+      const dx = x - 0.5; const dy = y - 0.5; const r = Math.hypot(dx, dy) * 2; const a = Math.atan2(dy, dx);
+      const ring = Math.sin(r * Math.PI * 2 * 26);
+      const spoke = Math.sin(a * 56 + (ring > 0 ? 0 : Math.PI / 2));
+      const over = ring * 0.5 + 0.5;
+      let c = mix3(shadow, cane, Math.min(1, Math.abs(spoke) * 0.6 + over * 0.6));
+      c = mix3(c, hi, Math.max(0, over - 0.75) * 2);
+      if (r > 0.93) c = mix3(cane, shadow, 0.35 + Math.abs(Math.sin(a * 90)) * 0.35); // bound rim
+      const k = (n(x, y, 3, 8) - 0.5) * 30;
+      return [c[0] + k, c[1] + k * 0.8, c[2] + k * 0.5];
+    }));
+  });
+  const charger = (r = 1.85) => {
+    const t = chargerTex();
+    const m = new THREE.MeshPhysicalMaterial({ map: t, bumpMap: t, bumpScale: 0.02, roughness: 0.8, envMapIntensity: 0.6 });
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03, mobile ? 64 : 96), [m, m, m]);
+    o.position.y = 0.015;
+    return o;
+  };
+  // drinking glass with water: thick clear base, thin wall, water with a meniscus. Base at y = 0.
+  const waterGlass = () => {
+    const g = new THREE.Group();
+    const H = 1.05; const R0 = 0.3; const R1 = 0.37; const T = 0.022; const B = 0.12;
+    const glassM = new THREE.MeshPhysicalMaterial({ color: '#F4FBFF', roughness: 0.03, metalness: 0, transparent: true, opacity: 0.2, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.8, side: THREE.DoubleSide, depthWrite: false });
+    const out = [[0, 0], [R0 - 0.02, 0], [R0, 0.02], [R1, H], [R1 - T, H + 0.004], [R0 - T + (R1 - R0) * (B / H), B], [0, B]];
+    const wall = lathe(out, glassM); wall.renderOrder = 2; g.add(wall);
+    const lvl = 0.72;
+    const rAt = (y) => R0 - T - 0.004 + (R1 - R0) * (y / H);
+    const waterM = new THREE.MeshPhysicalMaterial({ color: '#CFEAF2', roughness: 0.02, transparent: true, opacity: 0.32, clearcoat: 1, envMapIntensity: 1.5, depthWrite: false });
+    const water = new THREE.Mesh(new THREE.CylinderGeometry(rAt(lvl), rAt(B), lvl - B, mobile ? 32 : 48, 1, true), waterM);
+    water.position.y = B + (lvl - B) / 2; water.renderOrder = 1; g.add(water);
+    const surf = new THREE.Mesh(new THREE.CircleGeometry(rAt(lvl), mobile ? 32 : 48), new THREE.MeshPhysicalMaterial({ color: '#E8F6FA', roughness: 0.01, transparent: true, opacity: 0.45, clearcoat: 1, envMapIntensity: 2, depthWrite: false }));
+    surf.rotation.x = -Math.PI / 2; surf.position.y = lvl; surf.renderOrder = 1; g.add(surf);
+    g.userData.noShadow = true;
+    return g;
+  };
+
+  return { mat, pulp, paper, platePulp, lathe, box, plate, ribs, compartment, photoCompartment, bowl, dona, cup, ripple, double, glass, clamshell, spoon, fork, knife, iceSpoon, tray: trayPlain, roundPlate, fillThali, tissue, liquidTex, liquidMat, woodTable, charger, waterGlass };
 }
 
 // Single object (or a small group) for the product page 3D view. Centred around the origin.

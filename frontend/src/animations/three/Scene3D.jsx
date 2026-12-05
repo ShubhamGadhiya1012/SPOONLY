@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getLenis } from '../smooth-scroll/LenisScroll';
-import { isIntroDone, onIntroDone, holdLoader } from '../../components/loader/loaderState';
+import { isLoaderDone, onLoaderDone, holdLoader } from '../../components/loader/loaderState';
 import { makeKit, PULP_WHITE, KRAFT, LOGO_GREEN } from './models';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,13 +26,9 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
   const after = useRef(null);
   const jumpRef = useRef(null);
   const [mode, setMode] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'static' : 'anim'));
-  // building the scene blocks the browser for a moment: wait until the loader's logo intro has played,
-  // then build it behind the loader (which stays up until the scene is ready)
-  const [go, setGo] = useState(isIntroDone);
-  useEffect(() => (go ? undefined : onIntroDone(() => setGo(true))), [go]);
-
+  // the scene is built straight away, on the first render, so the plate is already there behind the
+  // loading screen (the loader holds its logo intro until this build is over, then stays up until it is ready)
   useEffect(() => {
-    if (!go) return undefined;
     const release = holdLoader();
     const rootEl = root.current;
     const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -170,9 +166,12 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     const pp = [photoPlate('round4'), photoPlate('round4'), photoPlate('round4')].map((o, i) => put(P1, o, [0, (i - 1) * 0.075, 0], 1.35, [0, 0, 0])); // nested tightly, like a real stack of pulp plates
     // the plain round plates of the catalogue (12, 9 and 6 inch) line up in front of the stack in the plates scene
     const PR = grp(0, 1);
-    const prM = kit.mat('#F2F1EC', 0.86, { clearcoat: 0, envMapIntensity: 0.75 });
-    const PRS = [[-1.95, 0.75], [0.15, 0.6], [1.85, 0.46]]; // x, size
-    const pr = PRS.map(([x, k]) => put(PR, wrap(kit.roundPlate(prM), 0.25), [x * (port0 ? 0.62 : 1), -6, 1.3], 0.001, [1.2, 0, 0]));
+    // 12, 9 and 6 inch in their real proportion (302 / 225 / 150 mm), spaced so they never overlap;
+    // tilted ~55 deg (not face-on) so the well, the wall and the rim ring read as depth. Phones: the whole row is smaller.
+    const PRS = [[-1.75, 0.58], [0, 0.43], [1.4, 0.29]]; // x, size
+    const PRK = port0 ? 0.62 : 1;
+    const PR_TILT = 0.95;
+    const pr = PRS.map(([x, k]) => put(PR, wrap(kit.roundPlate(), 0.25), [x * PRK, -6, 1.3], 0.001, [PR_TILT, 0, 0]));
     P1.rotation.x = 0.85; // tilted well towards the viewer so the compartments of the plates are clearly visible
     const P2 = grp(-14, 0.75);
     // the real range: spoon, fork, knife (158 mm) and the ice-cream spoon (95 mm)
@@ -191,32 +190,37 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     const g4 = put(P4, wrap(kit.double(null, '#FFFFFF', logoUrl), 1.2), [2.6, 0, 0], 1.4);
     P4.rotation.x = 0.25;
     const P5 = grp(-56, 0.75);
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(3.6, S), M(new THREE.Color(col('--forest', '#0F3D24')).lerp(new THREE.Color(1, 1, 1), 0.16), 0.9, 0, { clearcoat: 0 }));
-    disc.rotation.x = -PI / 2;
-    P5.add(disc);
+    // a real restaurant table: round dark-walnut top, a woven rattan charger under the thali
+    const table = kit.woodTable(3.9, 0.2);
+    P5.add(table);
+    const chg = kit.charger(1.8);
+    chg.position.set(0, chg.position.y, 0.3);
+    P5.add(chg);
     // the full table: thali in the 4CP plate, dal in the bowl, chai in the ripple cup, biryani in the clamshell,
     // cutlery on a tissue. Everything drops onto the table one after the other.
     const thali = kit.compartment(kit.platePulp(), 'round4'); kit.fillThali(thali);
     const dalM = kit.liquidMat(kit.liquidTex('dalbowl', '#D69A1A', '#F3C64A', [['#4A2408', 80, 1.1], ['#2E7D1F', 40, 1.6], ['#A3290C', 30, 1.0]]));
     const S5 = [
-      // [object, x, y, z, scale, rotY]
-      [wrap(thali, 0.34), 0, 0.18, 0.3, 1.05, 0],
+      // [object, x, y, z, scale, rotY, lay]   lay = cutlery lying on the table (rotation set below)
+      [wrap(thali, 0.34), 0, 0.2, 0.3, 1.05, 0], // sits on the charger
       [bowl(C[0], dalM), -1.15, 0.2, -1.95, 0.62, 0],
       [wrap(kit.ripple(C[1], '#B9814E'), 1.2), -2.4, 0.48, -0.55, 0.8, 0.4],
       [kit.clamshell(C[0], true), 1.5, 0, -1.6, 0.72, -0.35],
       [kit.tissue(1.25), 2.5, 0, 0.55, 1, 0.18],
-      [spoon(C[0]), -2.45, 0.03, 0.85, 1.05, 0], // lying face down: the round back of the bowl shows
-      [fork(C[0]), 2.32, 0.06, 0.6, 1.0, 0],
-      [knife(C[0]), 2.7, 0.06, 0.55, 1.0, 0],
+      [spoon(C[0]), -2.45, 0.03, 0.85, 1.05, 0, 'face-down'], // the round back of the bowl shows
+      [fork(C[0]), 2.32, 0.06, 0.6, 1.0, 0, 'face-up'],
+      [knife(C[0]), 2.7, 0.06, 0.55, 1.0, 0, 'face-up'],
+      [kit.waterGlass(), 0.25, 0, -2.75, 0.95, 0], // a glass of water, as on any restaurant table
     ];
-    const s5 = S5.map(([o, x, y, z, k, ry], i) => {
+    const s5 = S5.map(([o, x, y, z, k, ry, lay]) => {
       put(P5, o, [x, y + 4.5, z], k);
-      if (i >= 5) o.rotation.set(i === 5 ? PI / 2 : -PI / 2, 0, ry + (i === 5 ? -0.12 : 0.05)); else o.rotation.y = ry;
+      if (lay) o.rotation.set(lay === 'face-down' ? PI / 2 : -PI / 2, 0, ry + (lay === 'face-down' ? -0.12 : 0.05)); else o.rotation.y = ry;
       return o;
     });
     const clamLid = S5[3][0].userData.lid; const LID_OPEN = clamLid.rotation.x; clamLid.rotation.x = 0; // closed until it lands
-    sc.traverse((o) => { if (o.isMesh && o.material !== glM) o.castShadow = o.receiveShadow = true; });
-    disc.castShadow = false;
+    // see-through things (glass, water, the soft contact shadow) cast no shadow: a solid dark disc would look wrong
+    sc.traverse((o) => { if (o.isMesh && o.material !== glM && !(o.material && o.material.transparent)) o.castShadow = o.receiveShadow = true; });
+    table.traverse((o) => { o.castShadow = false; });
     const GROUPS = [P1, PR, P2, P3, P4, P5];
 
     // ---------- camera + sizing (stable on phones: ignores address-bar height jumps) ----------
@@ -228,6 +232,10 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     const ms = { x: 0, y: 0 };
     let K = 1; let W = 0; let H = 0; let active = true;
     let alive = true;
+    // while the loader is up the plate is shown as one still frame (drawn below): no per-frame rendering,
+    // so the logo animation on top stays smooth. Live rendering starts as the loader leaves.
+    let live = isLoaderDone();
+    const unLive = onLoaderDone(() => { live = true; });
 
     const draw = () => {
       const tt = performance.now() / 1000;
@@ -247,10 +255,31 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
       rootEl.style.setProperty('--lh', `${H}px`);
       if (story.current) story.current.style.height = `${END * H}px`;
       const port = MQ.matches;
-      K = port ? 1 + Math.max(0, 1 - w / H) * 2.2 : 1.12;
       R.setSize(w, H, false);
       cam.aspect = w / H;
-      cam.setViewOffset(w, H, port ? 0 : -w * 0.2, port ? H * 0.17 : 0, w, H);
+      if (port) {
+        // Phones / portrait: the text card covers the bottom of the screen. Measure the free space between
+        // the navbar and the tallest card, put the product in the middle of it and size it to fit, so
+        // nothing is cut off or hidden behind the card, whatever the phone height.
+        const nav = document.querySelector('.sx-nav');
+        const top = nav ? nav.offsetTop + nav.offsetHeight + 8 : 84;
+        let card = 0;
+        rootEl.querySelectorAll('.hs-t').forEach((t) => {
+          const b = parseFloat(getComputedStyle(t).bottom) || 0;
+          card = Math.max(card, t.offsetHeight + b);
+        });
+        const bottom = Math.max(top + 160, H - card - 10);
+        const free = bottom - top;
+        // camera distance: big enough products, but the width and the free height still fit
+        // (smaller number = bigger products; PH_W = width rule, PH_H = height rule)
+        const PH_W = 1.7; const PH_H = 0.8;
+        K = Math.max(1 + Math.max(0, 1 - w / H) * PH_W, (PH_H * H) / free);
+        cam.setViewOffset(w, H, 0, H / 2 - (top + bottom) / 2, w, H);
+        rootEl.style.setProperty('--free-mid', `${Math.round((top + bottom) / 2)}px`); // the big background word follows
+      } else {
+        K = 1.12;
+        cam.setViewOffset(w, H, -w * 0.2, 0, w, H);
+      }
       cam.updateProjectionMatrix();
       if (RM) draw();
     };
@@ -259,6 +288,12 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onOrient);
     rs(true);
+    // the text cards change height when the categories / settings arrive or the fonts load: fit again
+    let fitT = 0;
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => { clearTimeout(fitT); fitT = setTimeout(() => alive && MQ.matches && rs(true), 120); })
+      : null;
+    if (ro) rootEl.querySelectorAll('.hs-t').forEach((t) => ro.observe(t));
 
     // menu / buttons jump to the exact scroll point where that scene is centred
     const GO = { hero: 0, about: ST[1], plates: ST[2], cutlery: ST[3], bowls: ST[4], cups: ST[5], why: ST[6], after: END };
@@ -274,7 +309,7 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     if (RM) {
       draw();
     } else {
-      tick = () => { if (active) draw(); };
+      tick = () => { if (active && live) draw(); };
       gsap.ticker.add(tick);
       if (fine) {
         onMove = (e) => gsap.to(ms, { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5, duration: 1.4, ease: 'power3.out', overwrite: true });
@@ -321,10 +356,10 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
         look(1.7, 0.9, 0, 2.5, 7.2, -2.3); settle(2, 0, 2.8, 7.6, -1.6);
         to(P1.position, 1.9, 0.9, { x: port0 ? 0.3 : 0.6, z: -1.9 }); to(P1.scale, 1.9, 0.9, { x: 0.85, y: 0.85, z: 0.85 });
         pr.forEach((o, i) => {
-          const k = PRS[i][1] * (port0 ? 0.8 : 1);
-          to(o.position, 2.0 + i * 0.12, 0.75, { y: port0 ? -0.35 : -0.15 }, 'power3.out');
+          const k = PRS[i][1] * PRK;
+          to(o.position, 2.0 + i * 0.12, 0.75, { y: port0 ? -0.4 : -0.3 }, 'power3.out');
           to(o.scale, 2.0 + i * 0.12, 0.6, { x: k, y: k, z: k }, 'power3.out');
-          to(o.rotation, 2.0 + i * 0.12, 1.1, { y: 0.25 * (i - 1) }, 'power2.out');
+          to(o.rotation, 2.0 + i * 0.12, 1.1, { y: 0.12 * (i - 1) }, 'power2.out'); // a slight fan, each plate turned to the camera
         });
         // 3 spoons & forks fly in from every side and assemble into a fan
         fly(3, -14, 2.2, 8.4); settle(3, -14, 2.5, 8.0, 1.2); grow(3.1, P2); to(P2.rotation, 3.2, 1.4, { y: 2 * PI }, 'power2.out');
@@ -367,10 +402,13 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
     return () => {
       cancelAnimationFrame(rel);
       release();
+      unLive();
       alive = false;
       jumpRef.current = null;
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onOrient);
+      if (ro) ro.disconnect();
+      clearTimeout(fitT);
       if (onMove) window.removeEventListener('pointermove', onMove);
       if (tick) gsap.ticker.remove(tick);
       gsap.killTweensOf(ms);
@@ -387,7 +425,7 @@ export default function Scene3D({ scenes, words, heroCta, viewAllText, onExplore
       R.forceContextLoss();
       canvas.remove();
     };
-  }, [go]); // eslint-disable-line
+  }, []); // eslint-disable-line
 
   const jump = (name) => () => jumpRef.current?.(name);
 

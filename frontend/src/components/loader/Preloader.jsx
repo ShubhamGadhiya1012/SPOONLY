@@ -103,7 +103,7 @@ export default function Preloader() {
       };
 
       if (reduced) {
-        gsap.set(q('.pl-logo'), { autoAlpha: 1 });
+        gsap.set([q('.pl-logo'), q('.pl-line')], { autoAlpha: 1 });
         gsap.delayedCall(0.3, afterIntro);
         return;
       }
@@ -120,7 +120,7 @@ export default function Preloader() {
         .fromTo(q('.pl-tag'), { clipPath: 'inset(79% 100% 0% 0%)' }, { clipPath: 'inset(79% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut' }, 0.95)
         .from(q('.pl-tm'), { autoAlpha: 0, scale: 0.4, transformOrigin: '94.5% 27%', duration: 0.6, ease: 'back.out(1.7)' }, 1.3)
         .fromTo(q('.pl-shine'), { backgroundPosition: '150% 0%' }, { backgroundPosition: '-50% 0%', duration: 1.2, ease: 'power2.inOut' }, 1.35)
-        .from(q('.pl-line'), { scaleX: 0, autoAlpha: 0, duration: 0.9, ease: 'expo.inOut' }, 1.15);
+        .fromTo(q('.pl-line'), { scaleX: 0, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 0.9, duration: 0.9, ease: 'expo.inOut' }, 1.15);
 
       // Start only once the browser has room to breathe: the logo picture is decoded and the first
       // render of the page (React, fonts, images) is over. Until then the dim is already on screen.

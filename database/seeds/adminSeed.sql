@@ -10,8 +10,7 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('site_tagline', 'Smart Way to Eat'),
 ('footer_text', 'Spoonly - Smart Way to Eat. Eco friendly disposable paper cutlery and tableware, manufactured by H K Hygiene LLP, Ahmedabad.'),
 ('seo_title', 'Spoonly - Smart Way to Eat | Eco Friendly Paper Cutlery'),
-('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.'),
-('seo_keywords', 'paper cutlery, eco friendly cutlery, disposable paper spoon, paper fork, paper knife, biodegradable cutlery, compostable cutlery, plastic free, FSC certified, spoonly')
+('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.')
 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
 
 -- Everything below can be edited in the admin panel (never overwritten by this script)
@@ -27,9 +26,6 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 ('hero_title', 'Smart Way to Eat.'),
 ('hero_subtitle', 'Premium Disposable Tableware.'),
 ('hero_cta_text', 'Explore Products'),
-('hero_cap_1', 'Crafted clean.'),
-('hero_cap_2', 'Designed for every table.'),
-('hero_cap_3', 'One brand. Every serving.'),
 
 ('about_heading', 'Smart way to eat.'),
 ('about_text_1', 'SPOONLY makes hygienic, convenient and reliable disposable tableware for homes, caterers, restaurants, hotels and events.'),
