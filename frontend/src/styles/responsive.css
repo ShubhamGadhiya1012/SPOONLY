@@ -1,0 +1,59 @@
+/* Large tablet / small laptop */
+@media (max-width: 1100px) {
+  .grid.grid-4.compact { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .pd-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  :root { --nav-h: 68px; }
+  .ft-cta { grid-template-columns: 1fr; }
+  .footer .ft-cta h2 { max-width: none; }
+  .bcard.featured { flex-direction: column; }
+  .bcard.featured .bcard-media { min-height: 0; aspect-ratio: 16 / 10; flex: none; }
+  .mv { grid-template-columns: 1fr; }
+  .ft-grid { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .contact-grid, .pd-grid { grid-template-columns: 1fr; }
+  .pd-media { position: static; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  :root { --nav-h: 64px; }
+  .ft-trustbar { grid-template-columns: repeat(3, 1fr); }
+  .ft-trustbar li { flex-direction: column; gap: 10px; padding: 18px 4px; font-size: 0.86rem; text-align: center; }
+  .ft-trustbar svg { width: 24px; height: 24px; }
+  .grid.grid-4.compact { grid-template-columns: repeat(2, 1fr); }
+  .pcard-body { padding: 12px 12px 14px; }
+  .pcard-body h3 { font-size: 0.95rem; }
+  .pcard-specs { font-size: 0.76rem; }
+  .ft-cta-btns { width: 100%; }
+  .ft-cta-btns .btn { flex: 1 1 100%; }
+  .ft-bottom { flex-direction: column; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid.grid-4.compact { grid-template-columns: repeat(2, 1fr); }
+  .field-row { grid-template-columns: 1fr; }
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 34px 20px; padding-top: 48px; }
+  .ft-grid > .ft-brand, .ft-grid > div:last-child { grid-column: 1 / -1; }
+  .ft-bottom { align-items: center; text-align: center; }
+  .ft-legal { justify-content: center; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 22px 18px; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .search-input { max-width: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 0 18px 6px; scrollbar-width: none; }
+  .chip { flex-shrink: 0; }
+  .btns .btn { flex: 1 1 100%; }
+  .specs div { grid-template-columns: 1fr; gap: 2px; }
+  .quote-band { flex-direction: column; align-items: flex-start; }
+  .g-thumb { flex-basis: 64px; }
+  .fab { width: 50px; height: 50px; }
+  .page-hero h1 { max-width: none; }
+}
+
+/* Very large screens */
+@media (min-width: 1700px) {
+  :root { --container: 1380px; }
+}

@@ -1,0 +1,48 @@
+:root {
+  /* ===== Everything below is overwritten by Admin -> Settings -> Theme & Fonts (see utils/theme.js) =====
+     Every other colour on the site is made from these values, so changing one changes the whole website. */
+  --blue: #17a8ce;
+  --green: #9bba33;
+  --orange: #f28b30;
+  --ink: #07090d;       /* dark accent (badges, overlays) */
+  --bg: #ddf1f8;        /* page background */
+  --paper: #ffffff;     /* cards, navigation, footer */
+  --char: #2b2f33;      /* main text */
+  --muted: #555e68;     /* secondary text */
+  --forest: #0f3d24;    /* deep brand green: footer, mobile menu, dark sections (from the catalogue) */
+  --on-blue: #ffffff;   /* text colour that stays readable on top of each brand colour (auto) */
+  --on-green: #0b0f14;
+  --on-orange: #0b0f14;
+
+  --text: var(--char);
+  --surface: var(--paper);
+  --surface-2: color-mix(in srgb, var(--bg) 45%, #fff);
+  --line: color-mix(in srgb, var(--char) 14%, transparent);
+  --shadow: 0 10px 30px color-mix(in srgb, var(--char) 10%, transparent);
+
+  --blue-soft: color-mix(in srgb, var(--blue) 14%, #fff);
+  --green-soft: color-mix(in srgb, var(--green) 18%, #fff);
+  --orange-soft: color-mix(in srgb, var(--orange) 16%, #fff);
+  --blue-dark: color-mix(in srgb, var(--blue) 58%, #000);
+  --orange-dark: color-mix(in srgb, var(--orange) 85%, #000);
+  --orange-text: color-mix(in srgb, var(--orange) 62%, #000);
+  --glow-blue: color-mix(in srgb, var(--blue) 30%, transparent);
+  --glow-green: color-mix(in srgb, var(--green) 30%, transparent);
+  --glow-orange: color-mix(in srgb, var(--orange) 34%, transparent);
+  --wa: var(--green);
+  --ivory: #f4f6ee;
+  --lime: color-mix(in srgb, var(--green) 55%, #fff);
+  --forest-2: color-mix(in srgb, var(--forest) 80%, #fff);
+  --forest-line: color-mix(in srgb, #fff 16%, transparent);
+
+  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 0px;        /* cards, images, inputs  (Admin -> Theme & Fonts)  default = square corners */
+  --radius-btn: 0px;    /* buttons and chips      (Admin -> Theme & Fonts)  default = square corners */
+
+  --container: 1240px;
+  --nav-h: 76px;
+  --stripe: linear-gradient(90deg, var(--blue) 0 33.33%, var(--green) 33.33% 66.66%, var(--orange) 66.66% 100%);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

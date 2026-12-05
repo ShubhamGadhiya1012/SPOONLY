@@ -1,0 +1,31 @@
+@media (max-width: 1100px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.25); }
+  .sidebar-close { display: inline-flex; }
+  .sidebar-overlay.show { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 40; }
+  .admin-main { margin-left: 0; }
+  .menu-btn { display: inline-flex; }
+  .admin-navbar { padding: 0 16px; }
+  .admin-content { padding: 18px 16px; }
+  .user-chip div { display: none; }
+
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+  .auth-logo.mobile-only { display: block; }
+}
+
+@media (max-width: 560px) {
+  h1 { font-size: 20px; }
+  .page-head { align-items: stretch; }
+  .head-actions { width: 100%; }
+  .head-actions .btn { flex: 1; }
+  .navbar-right .btn-light { display: none; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .table th, .table td { padding: 10px 12px; }
+  .single .auth-card { padding: 24px; }
+}
