@@ -22,7 +22,7 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 ('whatsapp_number', '919825850599'),
 ('contact_address', '703, Sarovar Complex, Nr. Samudra Complex, Off C.G. Road, Navrangpura, Ahmedabad-380009, Gujarat, India.'),
 ('working_hours', 'Mon - Sat, 9 am - 7 pm'),
-('instagram_url', ''), ('facebook_url', ''), ('linkedin_url', ''), ('youtube_url', ''), ('twitter_url', ''),
+('instagram_url', ''), ('facebook_url', ''), ('linkedin_url', ''), ('youtube_url', ''), ('twitter_url', ''), ('pinterest_url', ''),
 
 ('hero_title', 'Smart Way to Eat.'),
 ('hero_subtitle', 'Premium Disposable Tableware.'),

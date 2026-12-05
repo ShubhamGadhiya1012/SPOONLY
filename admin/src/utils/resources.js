@@ -229,11 +229,14 @@ export const settingsForms = {
     ],
   },
   social: {
-    title: 'Social Links', description: 'Leave a field empty to hide that link on the website.',
+    title: 'Social Links', description: 'These icons show in the website footer (every page) and on the Contact page. Leave a field empty to hide that icon.',
     fields: [
-      { name: 'facebook_url', label: 'Facebook URL' }, { name: 'instagram_url', label: 'Instagram URL' },
-      { name: 'twitter_url', label: 'Twitter / X URL' }, { name: 'linkedin_url', label: 'LinkedIn URL' },
-      { name: 'youtube_url', label: 'YouTube URL' },
+      { name: 'instagram_url', label: 'Instagram URL', placeholder: 'https://www.instagram.com/yourpage' },
+      { name: 'facebook_url', label: 'Facebook URL', placeholder: 'https://www.facebook.com/yourpage' },
+      { name: 'pinterest_url', label: 'Pinterest URL', placeholder: 'https://www.pinterest.com/yourpage' },
+      { name: 'linkedin_url', label: 'LinkedIn URL', placeholder: 'https://www.linkedin.com/company/yourpage' },
+      { name: 'youtube_url', label: 'YouTube URL', placeholder: 'https://www.youtube.com/@yourchannel' },
+      { name: 'twitter_url', label: 'Twitter / X URL', placeholder: 'https://x.com/yourpage' },
     ],
   },
   seo: {

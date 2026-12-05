@@ -6,6 +6,7 @@ import PrimaryButton from '../../components/buttons/PrimaryButton';
 import contactService from '../../services/contactService';
 import { getErrorMessage } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import SocialLinks, { activeSocials } from '../../components/common/SocialLinks';
 
 export default function Contact() {
   const { settings: s, waLink, hasWhatsApp } = useSite();
@@ -60,6 +61,9 @@ export default function Contact() {
               <div className="glass info-card" key={label}><span>{label}</span>{value}</div>
             ))}
             <div className="glass info-card"><span>Company</span><b>{s.company_name}</b></div>
+            {activeSocials(s).length > 0 && (
+              <div className="glass info-card"><span>Follow us</span><SocialLinks settings={s} className="ct-social" /></div>
+            )}
           </div>
 
           <form className="glass contact-form" onSubmit={submit}>

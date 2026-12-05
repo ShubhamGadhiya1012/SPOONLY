@@ -4,15 +4,7 @@ import { useSite } from '../../context/SiteContext';
 import productService from '../../services/productService';
 import { TrustIcon } from '../sections/AboutSections';
 import { getLenis } from '../../animations/smooth-scroll/LenisScroll';
-
-const sv = { viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': true };
-const SOCIAL_ICON = {
-  Instagram: <svg {...sv}><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.7a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 4c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z" /></svg>,
-  Facebook: <svg {...sv}><path d="M14 8.5V6.6c0-.9.2-1.4 1.6-1.4H17V2.2C16.6 2.1 15.6 2 14.5 2 12.1 2 10.6 3.4 10.6 6v2.5H8V12h2.6v10H14V12h2.7l.4-3.5H14z" /></svg>,
-  Twitter: <svg {...sv}><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7L17.8 3zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5z" /></svg>,
-  LinkedIn: <svg {...sv}><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.9h-4v-11z" /></svg>,
-  YouTube: <svg {...sv}><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.8 15V9l5.8 3-5.8 3z" /></svg>,
-};
+import SocialLinks, { activeSocials } from '../common/SocialLinks';
 
 // Big brand wordmark at the bottom: the letters rise in once when it comes into view.
 function Wordmark({ text }) {
@@ -38,10 +30,6 @@ export default function Footer({ home = false }) {
   useEffect(() => { productService.getCategories().then(setCats).catch(() => setCats([])); }, []);
   const toTop = () => { const l = getLenis(); if (l) l.scrollTo(0, { duration: 2.2 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  const socials = [
-    ['Instagram', s.instagram_url], ['Facebook', s.facebook_url], ['Twitter', s.twitter_url],
-    ['LinkedIn', s.linkedin_url], ['YouTube', s.youtube_url],
-  ].filter(([, url]) => url);
   const wa = waLink('Hi SPOONLY, I would like to enquire about your tableware.');
   const waExternal = /^https?:/.test(wa);
   const site = String(s.website_url || '').replace(/^https?:\/\//, '');
@@ -72,8 +60,12 @@ export default function Footer({ home = false }) {
         <div className="ft-brand">
           <Link to="/" className="footer-logo" aria-label={`${siteName} home`}><img src={logo} alt={siteName} /></Link>
           <p>{s.footer_text}</p>
-          {socials.length > 0 && (
-            <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n} title={n}>{SOCIAL_ICON[n]}</a>)}</div>
+          {/* Admin -> Settings -> Social Links (only the filled ones show) */}
+          {activeSocials(s).length > 0 && (
+            <div className="ft-follow">
+              <span>Follow us</span>
+              <SocialLinks settings={s} className="ft-social" />
+            </div>
           )}
         </div>
 

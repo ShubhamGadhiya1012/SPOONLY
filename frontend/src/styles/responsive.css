@@ -10,8 +10,6 @@
   :root { --nav-h: 68px; }
   .ft-cta { grid-template-columns: 1fr; }
   .footer .ft-cta h2 { max-width: none; }
-  .bcard.featured { flex-direction: column; }
-  .bcard.featured .bcard-media { min-height: 0; aspect-ratio: 16 / 10; flex: none; }
   .mv { grid-template-columns: 1fr; }
   .ft-grid { grid-template-columns: 1fr 1fr; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
