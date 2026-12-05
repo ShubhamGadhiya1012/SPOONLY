@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const path = require('path');
+const fs = require('fs');
 const env = require('./config/environment');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
@@ -17,7 +18,8 @@ const allowedOrigins = [
   'http://127.0.0.1:5174',
 ];
 
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+// no Content-Security-Policy: this app also serves the website (Google Fonts, inline styles, 3D textures)
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentSecurityPolicy: false }));
 app.use(
   cors({
     origin: (origin, cb) => (!origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error('Not allowed by CORS'))),
@@ -44,6 +46,19 @@ app.use('/api/media', require('./routes/mediaRoutes'));
 app.use('/api/menus', require('./routes/menuRoutes'));
 app.use('/api/seo', require('./routes/seoRoutes'));
 app.use('/api/settings', require('./routes/settingsRoutes'));
+
+// Live server: the built website is in backend/public and the built admin in backend/public/admin.
+// The folder does not exist while developing, so nothing changes on your PC.
+const site = path.join(__dirname, '../public');
+if (fs.existsSync(site)) {
+  app.use(express.static(site));
+  // page refresh on /products, /admin/blogs ...: send the app's index.html, React shows the page
+  app.get(/^\/(?!api(\/|$)|uploads(\/|$))/, (req, res, next) => {
+    if (path.extname(req.path)) return next(); // a missing file stays a 404
+    const isAdmin = req.path === '/admin' || req.path.startsWith('/admin/');
+    return res.sendFile(path.join(site, isAdmin ? 'admin/index.html' : 'index.html'));
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);

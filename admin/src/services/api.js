@@ -15,7 +15,8 @@ api.interceptors.response.use(
     const url = err.config?.url || '';
     if (err.response?.status === 401 && !url.includes('/auth/')) {
       localStorage.removeItem(TOKEN_KEY);
-      if (!window.location.pathname.startsWith('/login')) window.location.href = '/login';
+      const login = `${import.meta.env.BASE_URL}login`; // /login locally, /admin/login on the live site
+      if (!window.location.pathname.startsWith(login)) window.location.href = login;
     }
     return Promise.reject(err);
   }

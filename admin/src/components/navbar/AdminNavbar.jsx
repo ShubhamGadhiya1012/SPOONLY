@@ -15,7 +15,7 @@ export default function AdminNavbar({ onMenu }) {
     <header className="admin-navbar">
       <button className="icon-btn menu-btn" onClick={onMenu}><Menu size={20} /></button>
       <div className="navbar-right">
-        <a className="btn btn-light btn-sm" href="http://localhost:5173" target="_blank" rel="noreferrer">
+        <a className="btn btn-light btn-sm" href={import.meta.env.DEV ? 'http://localhost:5173' : '/'} target="_blank" rel="noreferrer">
           <ExternalLink size={14} /> View website
         </a>
         <div className="user-chip">

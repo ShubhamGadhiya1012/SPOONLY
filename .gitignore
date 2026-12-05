@@ -8,3 +8,6 @@ dist/
 backend/uploads/*
 !backend/uploads/*/
 !backend/uploads/**/.gitkeep
+/spoonly-hosting.sql
+/spoonly-demo.zip
+/spoonly-admin-update.zip
