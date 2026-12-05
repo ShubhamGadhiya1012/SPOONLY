@@ -57,37 +57,28 @@ h3 { font-size: 1.3rem; font-weight: 600; }
 .preloader { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; pointer-events: all; }
 .pl-dim { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(6, 30, 18, .58), rgba(3, 14, 8, .82));
   -webkit-backdrop-filter: blur(14px) saturate(.85); backdrop-filter: blur(14px) saturate(.85); }
-.pl-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 5vh, 46px); width: min(480px, 78vw); }
-/* soft light behind the logo (its breathing is on ::after, so it never fights the GSAP scale) */
-.pl-glow { will-change: transform, opacity; position: absolute; left: 50%; top: 38%; width: 170%; aspect-ratio: 1.6; translate: -50% -50%; pointer-events: none; }
-.pl-glow::before, .pl-glow::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
-.pl-glow::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 55%, transparent); }
-.pl-glow::after { background: conic-gradient(from 0deg, color-mix(in srgb, var(--blue) 30%, transparent), color-mix(in srgb, var(--green) 30%, transparent), color-mix(in srgb, var(--orange) 30%, transparent), color-mix(in srgb, var(--blue) 30%, transparent));
-  -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent);
-  filter: blur(30px); opacity: .55; animation: pl-spin 9s linear infinite; }
-@keyframes pl-spin { to { rotate: 360deg; } }
+.pl-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(30px, 5.5vh, 52px); width: min(480px, 78vw); }
 .pl-float { position: relative; width: 100%; }
-.pl-float.is-idle { animation: pl-float 3.2s ease-in-out infinite; }
+.pl-float.is-idle { animation: pl-float 4s ease-in-out infinite; }
 .pl-float.is-still { animation: none; }
-@keyframes pl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-.pl-logo { position: relative; width: 100%; aspect-ratio: 890 / 355; visibility: hidden; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .35)); }
-.pl-piece { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; will-change: transform, opacity; }
+@keyframes pl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.pl-logo { position: relative; width: 100%; aspect-ratio: 890 / 355; visibility: hidden; filter: drop-shadow(0 12px 32px rgba(0, 0, 0, .4)); }
+.pl-piece { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; will-change: transform, opacity, filter; }
 /* the dark parts of the logo (tagline, TM) show white on the dim; they get their colour back in the navbar */
 .pl-dark { filter: brightness(0) invert(1); }
-/* where the spoon lands: rings + dots */
-.pl-burst { position: absolute; left: 42%; top: 60%; width: 0; height: 0; pointer-events: none; }
-.pl-ring { position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; will-change: transform, opacity; }
-.pl-spark { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); opacity: 0; }
 /* the shine only shows on the logo's own pixels */
 .pl-shine { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .9) 50%, transparent 62%) 150% 0 / 250% 100% no-repeat;
   -webkit-mask: url(/logo.png) center / 100% 100% no-repeat; mask: url(/logo.png) center / 100% 100% no-repeat; }
-.pl-dots { display: flex; gap: 10px; }
-/* CSS animation (transform only): keeps hopping even while the page is being built behind the loader */
-.pl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); animation: pl-hop .76s ease-in-out infinite; }
-.pl-dot:nth-child(2) { background: var(--green); animation-delay: .13s; } .pl-dot:nth-child(3) { background: var(--orange); animation-delay: .26s; }
-@keyframes pl-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@media (prefers-reduced-motion: reduce) { .pl-dot, .pl-float.is-idle, .pl-glow::after { animation: none; } }
+/* thin brand line under the logo; a light runs along it while the page loads (CSS, so it keeps moving
+   even while the browser is busy building the page) */
+.pl-line { position: relative; display: block; width: min(150px, 34%); height: 2px; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(90deg, var(--blue), var(--green), var(--orange)); opacity: .9; will-change: transform, opacity; }
+.pl-line::after { content: ''; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent);
+  animation: pl-run 1.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes pl-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .pl-line::after, .pl-float.is-idle { animation: none; } }
 
 .fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-btn); background: var(--green); color: var(--on-green); box-shadow: 0 6px 20px color-mix(in srgb, var(--char) 25%, transparent); transition: transform 0.25s var(--ease); }
 .fab:hover { transform: translateY(-3px); }
