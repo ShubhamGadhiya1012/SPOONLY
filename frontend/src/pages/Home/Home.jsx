@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Scene3D from '../../animations/three/Scene3D';
 import Footer from '../../components/footer/Footer';
 import ReachSection from '../../components/sections/ReachSection';
+import TestimonialsSection from '../../components/sections/TestimonialsSection';
 import productService from '../../services/productService';
 import { useSite } from '../../context/SiteContext';
 import { toLines } from '../../utils/helpers';
@@ -77,6 +78,9 @@ export default function Home() {
           </>
         )}
       />
+
+      {/* client reviews (Admin -> Testimonials, active ones only) */}
+      <TestimonialsSection />
 
       <Footer home />
     </Scene3D>

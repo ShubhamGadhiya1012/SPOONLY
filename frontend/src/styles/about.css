@@ -1,0 +1,197 @@
+/* ==========================================================================
+   ABOUT PAGE (pages/About/About.jsx)
+   Colours, radius and fonts come from Admin -> Theme & Fonts through the CSS variables.
+   Light sections sit on the page background; mission & vision and the counters use the deep brand green.
+   ========================================================================== */
+.ab { position: relative; z-index: 1; overflow-x: clip; } /* clip: 3D moves never make the page scroll sideways (and sticky still works) */
+.ab [data-3d], .ab-slot, .ab-mv-card, .ab-why-item, .ab-stats, .ab-stats-wrap { will-change: transform, opacity; }
+.ab-wrap { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ab-sec { padding: clamp(56px, 7vw, 96px) 0; }
+.ab-sec + .ab-sec { padding-top: 0; }
+
+/* small label above headings */
+.ab-eyebrow { display: inline-flex; align-items: center; gap: 12px; font: 700 12px var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--forest); }
+.ab-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--stripe); }
+.ab h2 { margin-top: 14px; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -.025em; }
+.ab-head { margin-bottom: clamp(26px, 3vw, 40px); }
+
+/* ---------- 1. hero ---------- */
+.ab-hero { padding: calc(var(--nav-h) + clamp(40px, 6vw, 80px)) 0 clamp(48px, 5vw, 72px); }
+.ab-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+.ab-hero h1 { margin-top: 18px; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -.035em; max-width: 13ch; text-wrap: balance; }
+.ab-intro { margin-top: 22px; max-width: 540px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; color: var(--muted); }
+.ab-badges { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.ab-badges li { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.ab-badges svg { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--green); color: var(--on-green); }
+
+/* the counters: one dark panel split by hairlines */
+.ab-stats { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border-radius: var(--radius);
+  background: var(--forest-line); box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--forest) 70%, transparent); }
+.ab-stats::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; background: var(--stripe); }
+.ab-stat { position: relative; padding: clamp(26px, 3vw, 40px) clamp(22px, 2.6vw, 36px); background: var(--forest); color: #fff; }
+.ab-stat:nth-child(1) { background: linear-gradient(150deg, color-mix(in srgb, var(--forest) 88%, #fff), var(--forest)); }
+.ab-stat b { display: block; font: 600 clamp(38px, 4vw, 58px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ab-stat > span { display: block; margin-top: 10px; font-size: 14px; letter-spacing: .03em; color: color-mix(in srgb, var(--ivory) 70%, transparent); }
+
+/* ---------- 2. story ---------- */
+.ab-story { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start;
+  padding-top: clamp(44px, 5vw, 64px); border-top: 1px solid var(--line); }
+.ab-story-head { position: sticky; top: calc(var(--nav-h) + 32px); }
+.ab-tagline { margin-top: 18px; padding-left: 14px; border-left: 3px solid var(--green); font-weight: 600; color: var(--forest); max-width: 32ch; }
+.ab-story-copy { display: grid; gap: 18px; color: var(--muted); font-size: 16.5px; line-height: 1.8; }
+.ab-story-copy .ab-lead { color: var(--text); font: 500 clamp(19px, 1.7vw, 24px)/1.55 var(--font-display); letter-spacing: -.01em; }
+.ab-maker { display: grid; gap: 2px; margin-top: 10px; padding: 18px 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--blue); }
+.ab-maker span { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ab-maker b { font: 600 18px var(--font-display); color: var(--text); }
+.ab-maker small { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- 3. mission & vision ---------- */
+.ab-mv { position: relative; isolation: isolate; overflow: hidden; padding: clamp(56px, 7vw, 96px) 0; margin-bottom: clamp(56px, 7vw, 96px); color: var(--ivory); background: var(--forest); }
+/* light that drifts slower than the page while you scroll (depth) */
+.ab-mv-glow { position: absolute; z-index: -1; right: -10%; top: -30%; width: 70%; height: 160%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 24%, transparent), transparent); }
+.ab-mv + .ab-sec { padding-top: 0; }
+.ab-mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
+.ab-mv-card { position: relative; padding: clamp(28px, 3.4vw, 44px); border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015) 70%); border: 1px solid var(--forest-line); }
+.ab-mv-ico { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 22px; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--lime) 14%, transparent); color: var(--lime); }
+.ab-mv-ico svg { width: 28px; height: 28px; }
+.ab-mv .ab-eyebrow { color: var(--lime); }
+.ab-mv-text { margin-top: 16px; font: 500 clamp(18px, 1.6vw, 22px)/1.55 var(--font-display); color: #fff; letter-spacing: -.01em; }
+.ab-mv-sub { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: color-mix(in srgb, var(--ivory) 75%, transparent); }
+.ab-points { display: grid; gap: 0; margin-top: 22px; }
+.ab-points li { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 11px 0; border-top: 1px solid var(--forest-line); font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--ivory) 88%, transparent); }
+.ab-points svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--lime); }
+.ab-trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.ab-trust li { display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 9px 14px; border: 1px solid var(--forest-line); border-radius: var(--radius-btn); font-size: 14px; color: var(--ivory); }
+.ab-trust svg { width: 22px; height: 22px; color: var(--lime); }
+
+/* ---------- 4. why us: one panel, four columns ---------- */
+.ab-why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius); overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ab-why-item { position: relative; padding: clamp(24px, 2.6vw, 34px); border-left: 1px solid var(--line); transition: background .4s; }
+.ab-why-item:first-child { border-left: 0; }
+.ab-why-item::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.ab-why-item.c1::before { background: var(--green); } .ab-why-item.c2::before { background: var(--orange); }
+.ab-why-item:hover { background: var(--surface-2); }
+.ab-why-item:hover::before { transform: scaleX(1); }
+.ab-why-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius); background: var(--blue-soft); color: var(--blue-dark); }
+.ab-why-item.c1 .ab-why-ico { background: var(--green-soft); color: color-mix(in srgb, var(--green) 55%, #000); }
+.ab-why-item.c2 .ab-why-ico { background: var(--orange-soft); color: var(--orange-text); }
+.ab-why-ico svg { width: 24px; height: 24px; }
+.ab-why-item small { position: absolute; right: clamp(24px, 2.6vw, 34px); top: clamp(26px, 2.8vw, 36px); font: 600 13px var(--font-display); letter-spacing: .08em; color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.ab-why-item h3 { margin-top: 20px; font-size: 19px; }
+.ab-why-item p { margin-top: 8px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+
+/* ---------- 5. team: intro + portrait cards ---------- */
+/* heading row: intro on the left, link + arrows on the right */
+.ab-team-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.ab-team-intro { max-width: 620px; }
+.ab-team-intro p { margin-top: 14px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.ab-team-ctrl { display: flex; align-items: center; gap: 22px; }
+.ab-nav { display: flex; gap: 8px; }
+.ab-nav button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-btn); border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
+.ab-nav button:hover:not(:disabled) { background: var(--forest); border-color: var(--forest); color: #fff; }
+.ab-nav button:disabled { opacity: .35; cursor: default; }
+.ab-nav svg { width: 20px; height: 20px; }
+.ab-link { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--font-display); color: var(--forest); }
+
+/* the row: ONE line of cards, never wraps; it scrolls sideways and lines up with the page content.
+   Extra room above / below so the 3D turn and the hover lift are never cut off. */
+.ab-team-track {
+  --pad: max(clamp(18px, 4vw, 40px), calc((100% - var(--container)) / 2 + clamp(18px, 4vw, 40px)));
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 23vw, 300px); column-gap: clamp(16px, 2vw, 24px);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 34px var(--pad) 46px; scroll-padding-inline: var(--pad); margin-top: clamp(6px, 1vw, 12px); outline: none;
+  perspective: 1400px; }
+.ab-team-track::-webkit-scrollbar { display: none; }
+.ab-team-track:focus-visible { box-shadow: inset 0 0 0 2px var(--blue); }
+.ab-team-track.is-scroll { cursor: grab; }
+.ab-team-track.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.ab-team-track.is-drag .ab-member { transition: none; }
+.ab-slot { scroll-snap-align: start; display: flex; min-width: 0; }
+.ab-team-sec { padding-bottom: clamp(24px, 4vw, 56px); }
+.ab-link span { transition: translate .35s var(--ease); }
+.ab-link:hover span { translate: 5px 0; }
+
+.ab-member { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--forest) 55%, transparent);
+  /* 3D coverflow: --ry / --sc are set while the row scrolls (About.jsx) */
+  transform: perspective(1200px) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transition: translate .6s var(--ease), box-shadow .6s var(--ease), transform .25s linear; }
+/* cards away from the middle get a soft shade, so the middle one stands out */
+.ab-member::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--forest); opacity: calc(var(--dim, 0) * .6); transition: opacity .25s linear; }
+.ab-member:hover { translate: 0 -6px; box-shadow: 0 40px 70px -34px color-mix(in srgb, var(--forest) 70%, transparent); }
+.ab-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background: radial-gradient(90% 70% at 30% 20%, color-mix(in srgb, var(--forest) 70%, #fff), var(--forest)); }
+.ab-photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease), filter .8s; }
+.ab-member:hover .ab-photo img { scale: 1.06; }
+/* brand-colour line between photo and name */
+.ab-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--blue); }
+.ab-member.c1 .ab-photo::after { background: var(--green); } .ab-member.c2 .ab-photo::after { background: var(--orange); }
+.ab-mono { position: absolute; inset: 0; display: grid; place-items: center; font: 500 clamp(64px, 7vw, 104px)/1 var(--font-display); color: color-mix(in srgb, #fff 85%, transparent); letter-spacing: -.04em; }
+/* bio: slides up over the photo on hover (desktop) */
+.ab-bio { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 60px 22px 22px; font-size: 14px; line-height: 1.6; color: #fff;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--forest) 92%, #000) 55%);
+  opacity: 0; translate: 0 18px; transition: opacity .5s var(--ease), translate .6s var(--ease); }
+.ab-member:hover .ab-bio, .ab-member:focus-within .ab-bio { opacity: 1; translate: 0 0; }
+.ab-meta { flex: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
+.ab-meta > div { min-width: 0; }
+.ab-meta h3 { font-size: 18px; letter-spacing: -.01em; }
+.ab-meta span { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-dark); }
+.ab-member.c1 .ab-meta span { color: color-mix(in srgb, var(--green) 50%, #000); }
+.ab-member.c2 .ab-meta span { color: var(--orange-text); }
+.ab-in { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-btn); border: 1px solid var(--line); color: var(--text); transition: background .3s, color .3s, border-color .3s; }
+.ab-in svg { width: 16px; height: 16px; }
+.ab-in:hover { background: #0a66c2; border-color: #0a66c2; color: #fff; }
+
+/* ---------- 6. call to action ---------- */
+.ab-cta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; overflow: hidden;
+  padding: clamp(26px, 3.4vw, 44px) clamp(26px, 4vw, 52px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ab-cta::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--blue) 0 33.33%, var(--green) 33.33% 66.66%, var(--orange) 66.66%); }
+.ab-cta h3 { max-width: 560px; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.02em; }
+.ab-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.ab-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: var(--radius-btn); font: 600 15px var(--font-display); transition: translate .3s var(--ease), filter .3s; }
+.ab-btn:hover { translate: 0 -2px; filter: brightness(1.05); }
+.ab-btn-p { background: var(--blue); color: var(--on-blue); }
+.ab-btn-g { background: var(--green); color: var(--on-green); }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  .ab-hero-grid, .ab-story, .ab-mv-grid { grid-template-columns: 1fr; }
+  .ab-hero h1 { max-width: none; }
+  .ab-story-head { position: static; }
+  .ab-why { grid-template-columns: 1fr 1fr; }
+  .ab-why-item:nth-child(3) { border-left: 0; }
+  .ab-why-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .ab-team-track { grid-auto-columns: 66vw; column-gap: 14px; padding-top: 26px; padding-bottom: 36px; }
+  .ab-nav { display: none; } /* swipe on phones */
+}
+/* touch screens: no hover, so the bio stays hidden and the cards stay compact */
+@media (hover: none) {
+  .ab-bio { display: none; }
+  .ab-member:hover { translate: none; }
+}
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  .ab-hero { padding-top: calc(var(--nav-h) + 28px); }
+  .ab-stat { padding: 22px 18px; }
+  .ab-stat b { font-size: 34px; }
+  .ab-why { grid-template-columns: 1fr; }
+  .ab-why-item { border-left: 0; }
+  .ab-why-item:nth-child(n+2) { border-top: 1px solid var(--line); }
+  .ab-meta { padding: 14px 14px 16px; }
+  .ab-meta h3 { font-size: 16px; }
+  .ab-meta span { font-size: 10.5px; letter-spacing: .09em; }
+  .ab-in { width: 34px; height: 34px; }
+  .ab-in svg { width: 14px; height: 14px; }
+  .ab-cta { flex-direction: column; align-items: flex-start; }
+  .ab-cta-btns, .ab-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-member, .ab-photo img, .ab-bio, .ab-why-item::before { transition: none; }
+  .ab-member { transform: none; }
+}
