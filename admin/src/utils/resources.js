@@ -77,7 +77,7 @@ export const resources = {
   testimonials: {
     title: 'Testimonial', plural: 'Testimonials', basePath: '/testimonials', search: 'Search testimonials...',
     columns: [
-      { key: 'image', label: '', type: 'image' }, { key: 'name', label: 'Name' }, { key: 'designation', label: 'Designation' },
+      { key: 'image', label: '', type: 'image', avatar: true }, { key: 'name', label: 'Name' }, { key: 'designation', label: 'Designation' },
       { key: 'message', label: 'Message', truncate: 50 }, { key: 'rating', label: 'Rating' }, { key: 'status', label: 'Status', type: 'status' },
     ],
     fields: [
@@ -91,7 +91,7 @@ export const resources = {
   team: {
     title: 'Team member', plural: 'Team', basePath: '/team', search: 'Search team...',
     columns: [
-      { key: 'image', label: '', type: 'image' }, { key: 'name', label: 'Name' }, { key: 'designation', label: 'Designation' },
+      { key: 'image', label: '', type: 'image', avatar: true }, { key: 'name', label: 'Name' }, { key: 'designation', label: 'Designation' },
       { key: 'status', label: 'Status', type: 'status' },
     ],
     fields: [
@@ -148,6 +148,7 @@ export const settingsForms = {
       { type: 'heading', label: 'Corners' },
       { name: 'theme_radius', label: 'Card corner radius (0 = square corners)', type: 'range', min: 0, max: 40 },
       { name: 'theme_radius_btn', label: 'Button corner radius (0 = square, 99 = fully round)', type: 'range', min: 0, max: 99 },
+      { name: 'theme_radius_wa', label: 'WhatsApp floating button radius (0 = square, 99 = fully round)', type: 'range', min: 0, max: 99 },
     ],
   },
   home: {

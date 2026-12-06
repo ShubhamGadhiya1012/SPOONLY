@@ -1,11 +1,11 @@
-import { Eye, Pencil, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Eye, Pencil, Trash2, ChevronLeft, ChevronRight, UserRound } from 'lucide-react';
 import { assetUrl, formatDate, formatPrice, truncate } from '../../utils/helpers';
 
 function Cell({ col, row }) {
   const v = row[col.key];
   switch (col.type) {
     case 'image':
-      return v ? <img className="thumb" src={assetUrl(v)} alt="" /> : <span className="thumb placeholder" />;
+      return v ? <img className="thumb" src={assetUrl(v)} alt="" /> : <span className="thumb placeholder">{col.avatar && <UserRound size={22} />}</span>;
     case 'status':
       return <span className={`badge ${v === 'active' ? 'green' : 'gray'}`}>{v === 'active' ? 'Active' : 'Inactive'}</span>;
     case 'bool':

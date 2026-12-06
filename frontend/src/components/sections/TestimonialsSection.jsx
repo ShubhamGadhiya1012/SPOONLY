@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import settingsService from '../../services/settingsService';
-import { assetUrl, initials } from '../../utils/helpers';
+import { assetUrl } from '../../utils/helpers';
 
 // "What our clients say": the active testimonials from Admin -> Testimonials, as a compact row of cards.
 //   - heading + average rating on the left of the header, prev / next arrows on the right
@@ -28,6 +28,7 @@ function Card({ t, i }) {
   const [open, setOpen] = useState(false);
   const [long, setLong] = useState(false);
   const msg = useRef(null);
+  const [bad, setBad] = useState(false);
 
   // only offer "Read more" when the text is really cut off
   useEffect(() => {
@@ -50,9 +51,13 @@ function Card({ t, i }) {
         </button>
       )}
       <footer className="tm-who">
-        {t.image
-          ? <img src={assetUrl(t.image)} alt="" loading="lazy" />
-          : <span className="tm-avatar" aria-hidden="true">{initials(t.name)}</span>}
+        {t.image && !bad
+          ? <img src={assetUrl(t.image)} alt="" loading="lazy" onError={() => setBad(true)} />
+          : (
+            <span className="tm-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4" /><path d="M3.5 24c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
+            </span>
+          )}
         <span>
           <b>{t.name}</b>
           {t.designation && <small>{t.designation}</small>}

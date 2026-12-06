@@ -80,7 +80,7 @@ h3 { font-size: 1.3rem; font-weight: 600; }
 @keyframes pl-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) { .pl-line::after, .pl-float.is-idle { animation: none; } }
 
-.fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-btn); background: var(--green); color: var(--on-green); box-shadow: 0 6px 20px color-mix(in srgb, var(--char) 25%, transparent); transition: transform 0.25s var(--ease); }
+.fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-wa, 99px); background: var(--green); color: var(--on-green); box-shadow: 0 6px 20px color-mix(in srgb, var(--char) 25%, transparent); transition: transform 0.25s var(--ease); }
 .fab:hover { transform: translateY(-3px); }
 .fab svg { width: 26px; height: 26px; }
 

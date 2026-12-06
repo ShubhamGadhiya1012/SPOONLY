@@ -312,12 +312,17 @@
 .tm-more { align-self: flex-start; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--lime); font: 600 13px var(--font-body); cursor: pointer; }
 .tm-more:hover { text-decoration: underline; }
 .tm-who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); }
-.tm-msg + .tm-who, .tm-more + .tm-who { margin-top: 22px; }
+.tm-msg, .tm-more { flex: none; }
+.tm-msg + .tm-who, .tm-more + .tm-who { margin-top: auto; }
+.tm-card .tm-msg { margin-bottom: 22px; }
+.tm-card .tm-more { margin-bottom: 14px; }
 .tm-who img, .tm-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff;
   border: 2px solid var(--forest); box-shadow: 0 0 0 1.5px var(--blue); }
 .tm-card.c1 .tm-who img, .tm-card.c1 .tm-avatar { box-shadow: 0 0 0 1.5px var(--green); }
 .tm-card.c2 .tm-who img, .tm-card.c2 .tm-avatar { box-shadow: 0 0 0 1.5px var(--orange); }
 .tm-avatar { display: grid; place-items: center; font: 600 16px var(--font-display); color: #fff; background: color-mix(in srgb, var(--blue) 70%, #000); }
+.tm-avatar { overflow: hidden; }
+.tm-avatar svg { display: block; width: 100%; height: 100%; }
 .tm-card.c1 .tm-avatar { background: color-mix(in srgb, var(--green) 70%, #000); }
 .tm-card.c2 .tm-avatar { background: color-mix(in srgb, var(--orange) 70%, #000); }
 .tm-who > span { display: flex; flex-direction: column; min-width: 0; }

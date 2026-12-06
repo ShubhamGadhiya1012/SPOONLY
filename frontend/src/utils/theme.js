@@ -15,6 +15,7 @@ export const THEME_DEFAULTS = {
   theme_font_body: 'Inter',
   theme_radius: '0',
   theme_radius_btn: '0',
+  theme_radius_wa: '99',
 };
 
 const CACHE_KEY = 'spoonly_theme';
@@ -40,7 +41,7 @@ const clean = (settings = {}) => {
     const v = settings[k];
     if (v === undefined || v === null || String(v).trim() === '') return;
     if (k.startsWith('theme_font')) t[k] = String(v).trim();
-    else if (k === 'theme_radius_btn') t[k] = String(Math.max(0, Math.min(99, parseInt(v, 10) || 0)));
+    else if (k === 'theme_radius_btn' || k === 'theme_radius_wa') t[k] = String(Math.max(0, Math.min(99, parseInt(v, 10) || 0)));
     else if (k === 'theme_radius') t[k] = String(Math.max(0, Math.min(40, parseInt(v, 10) || 0)));
     else if (HEX.test(String(v).trim())) t[k] = String(v).trim();
   });
@@ -79,6 +80,7 @@ export function applyTheme(settings = {}, { cache = true } = {}) {
   root.setProperty('--on-orange', onColor(t.theme_orange));
   root.setProperty('--radius', `${t.theme_radius}px`);
   root.setProperty('--radius-btn', `${t.theme_radius_btn}px`);
+  root.setProperty('--radius-wa', `${t.theme_radius_wa}px`);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.theme_bg);
   root.setProperty('--font-display', `'${t.theme_font_heading}', system-ui, -apple-system, 'Segoe UI', sans-serif`);
   root.setProperty('--font-body', `'${t.theme_font_body}', system-ui, -apple-system, 'Segoe UI', sans-serif`);
