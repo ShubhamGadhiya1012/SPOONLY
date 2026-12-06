@@ -4,6 +4,7 @@ import { useSite } from '../../context/SiteContext';
 import productService from '../../services/productService';
 import { TrustIcon } from '../sections/AboutSections';
 import { getLenis } from '../../animations/smooth-scroll/LenisScroll';
+import { getOffices, telHref } from '../../utils/helpers';
 import SocialLinks, { activeSocials } from '../common/SocialLinks';
 
 // Big brand wordmark at the bottom: the letters rise in once when it comes into view.
@@ -33,7 +34,7 @@ export default function Footer({ home = false }) {
   const wa = waLink('Hi SPOONLY, I would like to enquire about your tableware.');
   const waExternal = /^https?:/.test(wa);
   const site = String(s.website_url || '').replace(/^https?:\/\//, '');
-  const tel = s.contact_phone ? `tel:${String(s.contact_phone).replace(/\s/g, '')}` : '';
+  const offices = getOffices(s);
 
   return (
     <footer className={`footer ${home ? 'is-home' : ''}`}>
@@ -44,8 +45,15 @@ export default function Footer({ home = false }) {
             <h2>{s.site_tagline}.</h2>
           </div>
           <div className="ft-contact-card">
-            {s.contact_phone && <a className="ft-bigphone" href={tel}>{s.contact_phone}</a>}
-            {s.contact_email && <a className="ft-bigmail" href={`mailto:${s.contact_email}`}>{s.contact_email}</a>}
+            <div className="ft-offices-cta">
+              {offices.map((o) => (
+                <div key={o.key}>
+                  <span className="ft-oc-label">{o.label}</span>
+                  {o.phone && <a className="ft-bigphone" href={telHref(o.phone)}>{o.phone}</a>}
+                  {o.email && <a className="ft-bigmail" href={`mailto:${o.email}`}>{o.email}</a>}
+                </div>
+              ))}
+            </div>
             <div className="ft-cta-btns">
               {waExternal
                 ? <a className="btn btn-wa" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a>
@@ -83,13 +91,21 @@ export default function Footer({ home = false }) {
         </div>
 
         <div>
-          <h4>Visit us</h4>
-          <ul>
-            {s.contact_address && <li className="ft-addr">{s.contact_address}</li>}
+          <h4>Our offices</h4>
+          <div className="ft-offices">
+            {offices.map((o) => (
+              <div className="ft-office" key={o.key}>
+                <span className="ft-oc-label">{o.label}</span>
+                {o.address && <p className="ft-addr">{o.address}</p>}
+                {o.phone && <a href={telHref(o.phone)}>{o.phone}</a>}
+                {o.email && <a href={`mailto:${o.email}`}>{o.email}</a>}
+              </div>
+            ))}
+          </div>
+          <ul className="ft-meta">
             {site && <li><a href={`https://${site}`} target="_blank" rel="noopener noreferrer">{site}</a></li>}
             {s.working_hours && <li>{s.working_hours}</li>}
           </ul>
-          {tel && <a className="ft-mini-call" href={tel}>{s.contact_phone}</a>}
         </div>
       </div>
 

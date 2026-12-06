@@ -44,10 +44,16 @@ export const SITE_DEFAULTS = {
   working_hours: 'Mon - Sat, 9 am - 7 pm',
   marketed_by: 'H K Hygiene LLP',
   website_url: 'www.spoonly.in',
-  contact_email: 'support@spoonly.in',
+  contact_email: 'info@spoonly.in',
   contact_phone: '+91 98258 50599',
   whatsapp_number: '919825850599',
   contact_address: '703, Sarovar Complex, Nr. Samudra Complex, Off C.G. Road, Navrangpura, Ahmedabad-380009, Gujarat, India.',
+  // two offices: office 1 = the fields above (India), office 2 = the fields below (USA)
+  office1_label: 'India',
+  office2_label: 'USA',
+  office2_address: 'Kailor, 19 Greenridge Dr, Montville, NJ 07045, USA.',
+  office2_phone: '+1 (201) 745-3303',
+  office2_email: 'kailor6638@gmail.com',
 
   // About / Mission / Vision (from the Spoonly catalogue)
   about_us_tagline: 'Sustainable Solutions for a Greener Tomorrow',

@@ -253,7 +253,7 @@ main { position: relative; z-index: 1; }
 .ft-bigphone { font: 500 clamp(1.7rem, 3vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -0.02em; color: #fff; }
 .ft-bigmail { color: color-mix(in srgb, var(--ivory) 78%, transparent); font-size: 1.05rem; }
 .ft-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.ft-grid { display: grid; grid-template-columns: 1.5fr 0.8fr 1.1fr 1.4fr; gap: clamp(28px, 4vw, 56px); padding-top: 68px; padding-bottom: 56px; }
+.ft-grid { display: grid; grid-template-columns: 1.3fr 0.7fr 1fr 1.7fr; gap: clamp(28px, 4vw, 56px); padding-top: 68px; padding-bottom: 56px; }
 .footer-logo { display: inline-block; background: #fff; padding: 10px 16px; border-radius: var(--radius); }
 .footer-logo img { height: 40px; width: auto; }
 .ft-brand p { margin: 22px 0 0; max-width: 360px; font-size: 0.97rem; line-height: 1.75; color: color-mix(in srgb, var(--ivory) 72%, transparent); }
@@ -327,3 +327,17 @@ main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+/* footer: two offices */
+.ft-offices-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.ft-offices-cta > div { display: grid; gap: 4px; align-content: start; padding-left: 16px; border-left: 2px solid var(--green); }
+.ft-offices-cta .ft-bigphone { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+.ft-offices-cta .ft-bigmail { font-size: 0.92rem; word-break: break-all; }
+.ft-oc-label { font: 700 0.66rem var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lime); }
+.ft-offices { display: grid; gap: 18px; }
+.ft-office { display: grid; gap: 3px; padding-left: 14px; border-left: 2px solid var(--forest-line); transition: border-color 0.3s; }
+.ft-office:hover { border-left-color: var(--green); }
+.ft-office .ft-addr { margin: 2px 0 4px; font-size: 0.9rem; line-height: 1.55; }
+.ft-office a { font-size: 0.92rem; color: #fff; font-weight: 500; word-break: break-all; }
+.ft-office a:hover { color: var(--lime); }
+.ft-meta { margin-top: 16px; display: grid; gap: 6px; font-size: 0.88rem; }
+@media (max-width: 560px) { .ft-offices-cta { grid-template-columns: 1fr; } }

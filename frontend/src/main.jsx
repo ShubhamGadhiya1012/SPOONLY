@@ -7,6 +7,7 @@ import { initTheme } from './utils/theme';
 import './styles/variables.css';
 import './styles/global.css';
 import './styles/navbar.css';
+import './styles/products.css';
 import './styles/responsive.css';
 
 initTheme(); // colours + fonts from the admin panel, applied before the first paint

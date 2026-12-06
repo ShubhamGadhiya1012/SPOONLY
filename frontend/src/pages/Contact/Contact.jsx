@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import contactService from '../../services/contactService';
 import { getErrorMessage } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import { getOffices, telHref } from '../../utils/helpers';
 import SocialLinks, { activeSocials } from '../../components/common/SocialLinks';
 import '../../styles/contact.css';
 
@@ -44,6 +45,7 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState('');
   const top = useRef(null);
+  const [oi, setOi] = useState(0);
 
   useEffect(() => {
     document.title = `Contact | ${s.site_name || 'Spoonly'}`;
@@ -91,15 +93,17 @@ export default function Contact() {
     return bits.join('\n');
   }, [form, s.site_name]);
 
+  const offices = getOffices(s);
+  const office = offices[Math.min(oi, offices.length - 1)] || {};
   const rows = [
-    s.contact_phone && { k: 'Call us', v: s.contact_phone, href: `tel:${s.contact_phone}`, icon: I.phone },
+    office.phone && { k: 'Call us', v: office.phone, href: telHref(office.phone), icon: I.phone },
     hasWhatsApp && { k: 'WhatsApp', v: 'Chat with us', href: waLink('Hi SPOONLY, I would like to know more.'), icon: I.wa, ext: true },
-    s.contact_email && { k: 'Email us', v: s.contact_email, href: `mailto:${s.contact_email}`, icon: I.mail },
-    s.contact_address && { k: 'Visit us', v: s.contact_address, icon: I.pin },
+    office.email && { k: 'Email us', v: office.email, href: `mailto:${office.email}`, icon: I.mail },
+    office.address && { k: 'Visit us', v: office.address, icon: I.pin },
     s.working_hours && { k: 'Working hours', v: s.working_hours, icon: I.clock },
   ].filter(Boolean);
-  const mapSrc = s.contact_address ? `https://maps.google.com/maps?q=${encodeURIComponent(s.contact_address)}&output=embed` : '';
-  const mapLink = s.contact_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.contact_address)}` : '';
+  const mapSrc = office.address ? `https://maps.google.com/maps?q=${encodeURIComponent(office.address)}&output=embed` : '';
+  const mapLink = office.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}` : '';
 
   // called as a function (not <Field/>) so the inputs keep focus while typing
   const field = ({ name, label, icon, req, ...p }) => (
@@ -129,6 +133,13 @@ export default function Contact() {
           <aside className="ct-info">
             <h2>Get in touch</h2>
             <p className="ct-info-sub">Reach us the way that suits you best.</p>
+            {offices.length > 1 && (
+              <div className="ct-offices" role="tablist" aria-label="Our offices">
+                {offices.map((o, n) => (
+                  <button type="button" role="tab" key={o.key} aria-selected={n === oi} className={n === oi ? 'on' : ''} onClick={() => setOi(n)}>{o.label}</button>
+                ))}
+              </div>
+            )}
             <ul className="ct-rows">
               {rows.map((r) => (
                 <li key={r.k}>
@@ -210,7 +221,7 @@ export default function Contact() {
 
         {mapSrc && (
           <div className="ct-map">
-            <iframe title="Our location" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe key={mapSrc} title="Our location" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <a href={mapLink} target="_blank" rel="noopener noreferrer">{I.pin}Open in Google Maps <span aria-hidden="true">↗</span></a>
           </div>
         )}

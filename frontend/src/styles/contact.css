@@ -105,3 +105,9 @@
   .ct-map a { left: 10px; right: 10px; bottom: 10px; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .ct-btn, .ct-done-ico { transition: none; animation: none; } }
+
+/* two offices: tabs in the info panel */
+.ct-offices { display: inline-flex; margin-top: 18px; border: 1px solid var(--forest-line); border-radius: var(--radius-btn); overflow: hidden; }
+.ct-offices button { padding: 9px 22px; background: transparent; border: 0; color: color-mix(in srgb, var(--ivory) 75%, transparent); font: 600 13px var(--font-display); letter-spacing: .04em; cursor: pointer; transition: background .3s, color .3s; }
+.ct-offices button.on { background: var(--lime); color: var(--forest); }
+.ct-offices button:not(.on):hover { color: #fff; }

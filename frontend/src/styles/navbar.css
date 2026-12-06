@@ -163,7 +163,7 @@
   .sx-menu-btn { display: inline-flex; }
 }
 @media (max-width: 600px) {
-  .sx-logo img, .sx-nav.is-scrolled .sx-logo img { height: 32px; }
+  .sx-logo img, .sx-nav.is-scrolled .sx-logo img { height: 40px; }
   /* icon-only button on phones = smaller, cleaner bar */
   .sx-menu-btn { width: 42px; height: 42px; padding: 0; }
   .sx-menu-txt { display: none; }
@@ -238,8 +238,8 @@
     background: color-mix(in srgb, #fff 95%, transparent);
     box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 61, 36, 0.08), 0 26px 60px -24px rgba(15, 61, 36, 0.45);
   }
-  .sx-logo img { height: 40px; }
-  .sx-nav.is-scrolled .sx-logo img { height: 34px; }
+  .sx-logo img { height: 54px; }
+  .sx-nav.is-scrolled .sx-logo img { height: 46px; }
 
   /* links in a soft track, a dark pill slides behind the one you point at */
   .sx-links {
@@ -308,8 +308,8 @@
   .sx-mega-cats { padding: 20px 14px 12px; }
   .sx-mega-head { border-bottom: 1px solid color-mix(in srgb, var(--forest) 9%, transparent); margin: 0 8px 12px; padding: 0 0 14px !important; }
   .sx-mega-head span { display: inline-flex; align-items: center; gap: 12px; }
-  .sx-mega-head em { font-style: normal; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.06em; font-size: 10.5px; color: var(--forest); background: color-mix(in srgb, var(--green) 22%, transparent); }
-  .sx-mega-head a { padding: 7px 14px; border-radius: 99px; background: color-mix(in srgb, var(--forest) 6%, transparent); transition: background 0.3s, color 0.3s; }
+  .sx-mega-head em { font-style: normal; padding: 3px 9px; border-radius: var(--radius-btn); letter-spacing: 0.06em; font-size: 10.5px; color: var(--forest); background: color-mix(in srgb, var(--green) 22%, transparent); }
+  .sx-mega-head a { padding: 7px 14px; border-radius: var(--radius-btn); background: color-mix(in srgb, var(--forest) 6%, transparent); transition: background 0.3s, color 0.3s; }
   .sx-mega-head a:hover { background: var(--forest); color: #fff; }
   .sx-mega-head { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 12px; }
   .sx-mega-head span { font: 700 11.5px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
@@ -328,7 +328,7 @@
   .sx-mega-item:hover { background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--forest) 4%, #fff)); border-color: color-mix(in srgb, var(--forest) 10%, transparent); box-shadow: 0 14px 28px -18px rgba(15, 61, 36, 0.4); transition-delay: 0s; }
   .sx-mega-item:hover::before { transform: scaleY(1); }
   .sx-mega-txt { flex: 1; min-width: 0; padding-right: 18px; }
-  .sx-mega-arr { position: absolute; right: 14px; top: 18px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--forest); background: color-mix(in srgb, var(--lime) 70%, #fff); opacity: 0; transform: translateX(-8px) rotate(-45deg); transition: opacity 0.3s, transform 0.4s var(--ease); }
+  .sx-mega-arr { position: absolute; right: 14px; top: 18px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-btn); color: var(--forest); background: color-mix(in srgb, var(--lime) 70%, #fff); opacity: 0; transform: translateX(-8px) rotate(-45deg); transition: opacity 0.3s, transform 0.4s var(--ease); }
   .sx-mega-arr svg { width: 13px; height: 13px; }
   .sx-mega-item:hover .sx-mega-arr { opacity: 1; transform: none; }
   .sx-mega-ic {
@@ -355,7 +355,7 @@
   .sx-mega-promo b { font: 600 24px/1.15 var(--font-display); letter-spacing: -0.01em; }
   .sx-mega-promo small { font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
   .sx-mega-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .sx-mega-chips i { font: 500 11px var(--font-body); font-style: normal; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.85); }
+  .sx-mega-chips i { font: 500 11px var(--font-body); font-style: normal; padding: 4px 10px; border-radius: var(--radius-btn); border: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.85); }
   .sx-mega-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 14px var(--font-display); color: var(--lime); }
   .sx-mega-go svg { transition: transform 0.35s var(--ease); }
   .sx-mega-promo:hover .sx-mega-go svg { transform: translateX(4px); }
