@@ -54,11 +54,11 @@ export default function ResourceList({ config, service }) {
     <>
       <div className="page-head">
         <div>
-          <h1>{config.plural}</h1>
-          <p className="muted">{meta ? `${meta.total} total` : ' '}</p>
+          <h1>{config.plural} {meta && <span className="count-pill">{meta.total}</span>}</h1>
+          <p className="muted">Manage your {config.plural.toLowerCase()} — search, edit or remove.</p>
         </div>
         {!config.noCreate && (
-          <Link to={`${config.basePath}/create`} className="btn btn-primary"><Plus size={18} /> Add {config.title}</Link>
+          <Link to={`${config.basePath}/create`} className="btn btn-primary"><Plus size={16} /> Add {config.title}</Link>
         )}
       </div>
 
@@ -68,6 +68,7 @@ export default function ResourceList({ config, service }) {
             <Search size={16} />
             <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder={config.search || 'Search…'} />
           </div>
+          {meta && <span className="toolbar-info">{rows.length} of {meta.total}</span>}
         </div>
         <DataTable
           columns={config.columns}

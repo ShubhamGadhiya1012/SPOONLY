@@ -15,7 +15,7 @@ const buildDefaults = (fields) =>
   }, {});
 
 // Generic create / edit form. Works out create vs edit from the :id in the URL.
-export default function ResourceForm({ config, service }) {
+export default function ResourceForm({ config, service, preview }) {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
@@ -91,7 +91,7 @@ export default function ResourceForm({ config, service }) {
 
   return (
     <form onSubmit={submit}>
-      <div className="page-head">
+      <div className="page-head sticky-head">
         <div>
           <Link to={config.basePath} className="back-link"><ArrowLeft size={16} /> Back to {config.plural}</Link>
           <h1>{isEdit ? `Edit ${config.title}` : `Add ${config.title}`}</h1>
@@ -102,9 +102,14 @@ export default function ResourceForm({ config, service }) {
         </div>
       </div>
 
-      <div className={`form-grid ${side.length ? '' : 'single'}`}>
-        <div className="card">{main.map(renderField)}</div>
-        {side.length > 0 && <div className="card">{side.map(renderField)}</div>}
+      <div className={`form-grid ${side.length || preview ? '' : 'single'}`}>
+        <div className="card form-main">{main.map(renderField)}</div>
+        {(side.length > 0 || preview) && (
+          <div className="form-side-col">
+            {preview && preview(values)}
+            {side.length > 0 && <div className="card form-side">{side.map(renderField)}</div>}
+          </div>
+        )}
       </div>
     </form>
   );

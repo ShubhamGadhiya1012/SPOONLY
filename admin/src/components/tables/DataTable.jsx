@@ -5,7 +5,7 @@ function Cell({ col, row }) {
   const v = row[col.key];
   switch (col.type) {
     case 'image':
-      return v ? <img className="thumb" src={assetUrl(v)} alt="" /> : <span className="thumb placeholder">{col.avatar && <UserRound size={22} />}</span>;
+      return v ? <img className={`thumb ${col.avatar ? "round" : ""}`} src={assetUrl(v)} alt="" /> : col.avatar ? <span className="thumb avatar-ph"><UserRound size={18} strokeWidth={2} /></span> : <span className="thumb placeholder" />;
     case 'status':
       return <span className={`badge ${v === 'active' ? 'green' : 'gray'}`}>{v === 'active' ? 'Active' : 'Inactive'}</span>;
     case 'bool':
@@ -43,12 +43,12 @@ export default function DataTable({ columns, rows, loading, onView, onEdit, onDe
           )}
           {!loading && rows.map((row) => (
             <tr key={row.id}>
-              {columns.map((c) => <td key={c.key}><Cell col={c} row={row} /></td>)}
+              {columns.map((c) => <td key={c.key} data-label={c.label} className={`c-${c.type || 'text'} ${c.key === 'name' || c.key === 'title' ? 'c-main' : ''}`}><Cell col={c} row={row} /></td>)}
               {hasActions && (
-                <td className="actions-col">
-                  {onView && <button className="icon-btn" title="View" onClick={() => onView(row)}><Eye size={16} /></button>}
-                  {onEdit && <button className="icon-btn" title="Edit" onClick={() => onEdit(row)}><Pencil size={16} /></button>}
-                  {onDelete && <button className="icon-btn danger" title="Delete" onClick={() => onDelete(row)}><Trash2 size={16} /></button>}
+                <td className="actions-col" data-label="">
+                  {onView && <button className="icon-btn" title="View" onClick={() => onView(row)}><Eye size={15} /></button>}
+                  {onEdit && <button className="icon-btn" title="Edit" onClick={() => onEdit(row)}><Pencil size={15} /></button>}
+                  {onDelete && <button className="icon-btn danger" title="Delete" onClick={() => onDelete(row)}><Trash2 size={15} /></button>}
                 </td>
               )}
             </tr>

@@ -21,7 +21,7 @@ export default function AdminNavbar({ onMenu }) {
         <div className="user-chip">
           <span className="avatar">{(admin?.name || 'A').charAt(0).toUpperCase()}</span>
           <div>
-            <strong>{admin?.name || 'Admin'}</strong>
+            <strong>Super Admin</strong>
             <small>{admin?.email}</small>
           </div>
         </div>

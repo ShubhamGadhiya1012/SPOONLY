@@ -28,10 +28,10 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="page-head">
+      <div className="dash-hero">
         <div>
-          <h1>Hello, {admin?.name?.split(' ')[0] || 'Admin'} 👋</h1>
-          <p className="muted">Here is what is happening on your website.</p>
+          <h1>Hello, Super Admin 👋</h1>
+          <p>Here is what is happening on your website.</p>
         </div>
         <Link to="/products/create" className="btn btn-primary">+ Add Product</Link>
       </div>

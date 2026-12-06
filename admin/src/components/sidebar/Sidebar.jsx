@@ -59,7 +59,7 @@ export default function Sidebar({ open, onClose }) {
               {g.title && <p className="nav-title">{g.title}</p>}
               {g.items.map(({ to, label, icon: Icon, end }) => (
                 <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                  <Icon size={18} /> {label}
+                  <Icon size={16} /> {label}
                 </NavLink>
               ))}
             </div>
