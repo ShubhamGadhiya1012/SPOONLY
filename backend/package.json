@@ -8,6 +8,8 @@
     "dev": "nodemon src/server.js",
     "db:setup": "node src/utils/setupDatabase.js",
     "db:reviews": "node src/utils/seedReviews.js",
+    "db:blogs": "node src/utils/seedBlogs.js",
+    "db:products": "node src/utils/seedProducts.js",
     "db:reset": "node src/utils/setupDatabase.js --reset"
   },
   "dependencies": {

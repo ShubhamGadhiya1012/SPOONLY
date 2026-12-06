@@ -19,7 +19,7 @@ export default function MediaLibrary() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await mediaService.list({ page, limit: 24 });
+      const res = await mediaService.list({ page, limit: 60 });
       setItems(res.data);
       setMeta(res.meta);
     } catch (e) {
@@ -63,13 +63,13 @@ export default function MediaLibrary() {
               <div className="media-thumb">
                 {m.mime_type?.startsWith('image/') ? <img src={assetUrl(m.url)} alt="" loading="lazy" /> : <FileText size={36} />}
               </div>
+              <div className="media-actions">
+                <button className="icon-btn" title="Copy link" onClick={() => copy(m.url)}><Copy size={14} /></button>
+                <button className="icon-btn danger" title="Delete" onClick={() => setToDelete(m)}><Trash2 size={14} /></button>
+              </div>
               <div className="media-info">
                 <strong title={m.original_name}>{m.original_name}</strong>
                 <small>{m.folder} · {formatBytes(m.size)}</small>
-              </div>
-              <div className="media-actions">
-                <button className="icon-btn" title="Copy link" onClick={() => copy(m.url)}><Copy size={15} /></button>
-                <button className="icon-btn danger" title="Delete" onClick={() => setToDelete(m)}><Trash2 size={15} /></button>
               </div>
             </div>
           ))}

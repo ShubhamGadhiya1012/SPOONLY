@@ -1,65 +1,54 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Container from '../../components/common/Container';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
 import BlogCard, { readTime } from '../../components/cards/BlogCard';
 import blogService from '../../services/blogService';
-import { gsap, ScrollTrigger } from '../../animations/gsap/ScrollAnimations';
+import { useSite } from '../../context/SiteContext';
+import { parseArticle } from '../../utils/article';
 import { assetUrl, formatDate, initials } from '../../utils/helpers';
-import '../../styles/blog.css';
+import '../../styles/blogx.css';
 
-// One article.
-//   header (title, author, date, read time) -> cover photo that unfolds out of a 3D tilt as you scroll
-//   -> the text in a narrow reading column with a drop cap -> "Keep reading" cards.
-// A thin bar on the left/top shows how far through the article you are.
+// One article: compact dark header, cover photo that overlaps it, a reading column with a
+// "In this article" rail, a short quote call-to-action and the related stories.
 export default function BlogDetails() {
   const { slug } = useParams();
-  const root = useRef(null);
+  const { waLink } = useSite();
   const [blog, setBlog] = useState(null);
   const [related, setRelated] = useState([]);
   const [state, setState] = useState('loading');
   const [copied, setCopied] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
     setState('loading');
+    window.scrollTo(0, 0);
     blogService.getBySlug(slug)
       .then((b) => { setBlog(b); setState('ok'); document.title = `${b.title} | Spoonly`; })
       .catch(() => setState('missing'));
     blogService.getRelated(slug).then(setRelated).catch(() => setRelated([]));
   }, [slug]);
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el || state !== 'ok') return undefined;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ctx = gsap.context(() => {
-      const s = gsap.utils.selector(el);
-      // reading progress (kept even with reduced motion: it is information, not decoration)
-      gsap.fromTo(s('.ar-progress span'), { scaleX: 0 }, {
-        scaleX: 1, ease: 'none', scrollTrigger: { trigger: s('.ar-text')[0], start: 'top 70%', end: 'bottom 70%', scrub: true },
-      });
-      if (reduce) return;
+  const blocks = useMemo(() => parseArticle(blog?.content), [blog]);
+  const heads = blocks.filter((b) => b.type === 'h');
 
-      gsap.from(s('.ar-head > *'), { y: 40, rotateX: -40, opacity: 0, transformPerspective: 900, transformOrigin: '50% 100%', duration: 1.1, ease: 'expo.out', stagger: 0.07 });
-
-      const cover = s('.ar-cover')[0];
-      if (cover) {
-        gsap.fromTo(cover,
-          { rotateX: 30, scale: 0.82, y: 60, transformPerspective: 1600, transformOrigin: '50% 100%' },
-          { rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: cover, start: 'top 95%', end: 'top 25%', scrub: 0.7 } });
-        gsap.fromTo(s('.ar-cover img'), { scale: 1.2 }, {
-          scale: 1, ease: 'none', scrollTrigger: { trigger: cover, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-      }
-      s('[data-bl3d]').forEach((c) => {
-        gsap.fromTo(c,
-          { rotateX: -30, y: 80, opacity: 0, transformPerspective: 1000, transformOrigin: '50% 0%' },
-          { rotateX: 0, y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top 100%', end: 'top 65%', scrub: 0.6 } });
-      });
-    }, el);
-    const t = setTimeout(() => ScrollTrigger.refresh(), 300);
-    return () => { clearTimeout(t); ctx.revert(); };
-  }, [state, blog, related]);
+  // reading progress + which heading is on screen
+  useEffect(() => {
+    if (state !== 'ok') return undefined;
+    const bar = document.querySelector('.ax-progress span');
+    const onScroll = () => {
+      const body = document.querySelector('.ax-text');
+      if (!body || !bar) return;
+      const r = body.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+      bar.style.transform = `scaleX(${p})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.ax-text h2').forEach((h) => io.observe(h));
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
+  }, [state, blocks]);
 
   const share = async () => {
     const url = window.location.href;
@@ -70,11 +59,7 @@ export default function BlogDetails() {
   };
 
   if (state === 'loading') {
-    return (
-      <section className="bl ar"><Container narrow>
-        <div className="bl-skeleton"><div className="sk" style={{ height: 22, width: 140 }} /><div className="sk" style={{ height: 120, marginTop: 18 }} /><div className="sk sk-cover" style={{ marginTop: 30 }} /></div>
-      </Container></section>
-    );
+    return <section className="ax-top"><Container><div className="pr-skel" style={{ height: 170 }} /></Container></section>;
   }
   if (state === 'missing') {
     return (
@@ -88,52 +73,91 @@ export default function BlogDetails() {
   const mins = readTime(blog);
 
   return (
-    <div className="bl ar" ref={root}>
-      <div className="ar-progress" aria-hidden="true"><span /></div>
+    <>
+      <div className="ax-progress" aria-hidden="true"><span /></div>
 
-      <article>
-        <Container narrow>
-          <header className="ar-head">
-            <Link to="/blog" className="ar-back">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-              The Journal
-            </Link>
+      <header className="ax-top">
+        <span className="pr-rings" aria-hidden="true" />
+        <Container>
+          <nav className="pdx-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link><i>/</i><Link to="/blog">Journal</Link>
+            <Link to="/blog" className="pdx-back">← All stories</Link>
+          </nav>
+          <div className={`ax-hero ${blog.image ? 'has-img' : ''}`}>
+          <div className="ax-head">
+            <span className="pr-eyebrow">The Spoonly Journal</span>
             <h1>{blog.title}</h1>
-            {blog.excerpt && <p className="ar-lead">{blog.excerpt}</p>}
-            <div className="ar-byline">
-              <span className="ar-avatar" aria-hidden="true">{initials(blog.author || 'Spoonly')}</span>
+            {blog.excerpt && <p>{blog.excerpt}</p>}
+            <div className="ax-byline">
+              <span className="ax-avatar" aria-hidden="true">{initials(blog.author || 'Spoonly')}</span>
               <div>
                 <strong>{blog.author || 'Spoonly Journal'}</strong>
                 <span>{formatDate(blog.created_at)}{mins ? ` · ${mins} min read` : ''}</span>
               </div>
-              <button type="button" className="ar-share" onClick={share}>{copied ? 'Link copied' : 'Share'}</button>
+              <button type="button" className="ax-share" onClick={share}>{copied ? 'Link copied' : 'Share'}</button>
             </div>
-          </header>
-        </Container>
-
-        {blog.image && (
-          <div className="ar-cover-wrap">
-            <figure className="ar-cover"><img src={assetUrl(blog.image)} alt={blog.title} /></figure>
           </div>
-        )}
+          {blog.image && <figure className="ax-cover"><img src={assetUrl(blog.image)} alt={blog.title} /></figure>}
+          </div>
+        </Container>
+      </header>
 
-        <Container narrow>
-          <div className="ar-text">{blog.content}</div>
-          <div className="ar-end">
-            <span className="ar-end-rule" aria-hidden="true" />
-            <Link to="/blog" className="ar-back">Back to all stories</Link>
+      <article className="ax-main">
+        <Container>
+          <div className="ax-layout">
+            <aside className="ax-rail" aria-label="In this article">
+              {heads.length > 1 && (
+                <>
+                  <small>In this article</small>
+                  <ul>
+                    {heads.map((h) => (
+                      <li key={h.id}><a href={`#${h.id}`} className={active === h.id ? 'is-on' : ''}
+                        onClick={(e) => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{h.text}</a></li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </aside>
+
+            <div className="ax-text">
+              {blocks.map((b, i) => {
+                if (b.type === 'h') return <h2 key={i} id={b.id}>{b.text}</h2>;
+                if (b.type === 'ol') return <ol key={i}>{b.items.map((t, k) => <li key={k}>{t}</li>)}</ol>;
+                if (b.type === 'ul') return <ul key={i}>{b.items.map((t, k) => <li key={k}>{t}</li>)}</ul>;
+                if (b.type === 'img') return <figure key={i} className="ax-fig"><img src={assetUrl(b.src)} alt={b.caption || blog.title} loading="lazy" />{b.caption && <figcaption>{b.caption}</figcaption>}</figure>;
+                return <p key={i}>{b.text}</p>;
+              })}
+
+              <div className="ax-author">
+                <span className="ax-avatar" aria-hidden="true">{initials(blog.author || 'Spoonly')}</span>
+                <div><strong>{blog.author || 'Spoonly Journal'}</strong><span>Notes on eco friendly tableware, from the Spoonly team.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="ax-cta">
+            <span className="pr-rings" aria-hidden="true" />
+            <div>
+              <span className="pr-eyebrow">Planning an order?</span>
+              <h3>Get tableware for your menu or event.</h3>
+              <p>Tell us what you need and we will send a quote within 24 hours.</p>
+            </div>
+            <div className="btns">
+              <PrimaryButton href={waLink(`Hi SPOONLY, I read "${blog.title}" and would like a quote.`)} variant="wa">WhatsApp enquiry</PrimaryButton>
+              <PrimaryButton to="/contact" variant="light">Send enquiry</PrimaryButton>
+            </div>
           </div>
         </Container>
       </article>
 
       {related.length > 0 && (
-        <section className="bl-list ar-related">
+        <section className="ar-related ax-related">
           <Container>
-            <div className="bl-sub"><h2>Keep reading</h2><span>{related.length} more</span></div>
-            <div className="bl-grid">{related.map((b) => <BlogCard key={b.id} blog={b} />)}</div>
+            <div className="pr-meta"><h2>Keep reading</h2><Link to="/blog" className="pdx-all">All stories →</Link></div>
+            <div className="bx-grid">{related.map((b) => <BlogCard key={b.id} blog={b} />)}</div>
           </Container>
         </section>
       )}
-    </div>
+    </>
   );
 }
