@@ -341,3 +341,36 @@ main { position: relative; z-index: 1; }
 .ft-office a:hover { color: var(--lime); }
 .ft-meta { margin-top: 16px; display: grid; gap: 6px; font-size: 0.88rem; }
 @media (max-width: 560px) { .ft-offices-cta { grid-template-columns: 1fr; } }
+
+/* footer: compact */
+.ft-cta { align-items: center; gap: 28px; padding-top: clamp(34px, 4.5vw, 54px); padding-bottom: clamp(30px, 4vw, 46px); }
+.ft-kicker { margin-bottom: 10px; font-size: 0.9rem; }
+.footer .ft-cta h2 { max-width: none; font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.05; }
+.ft-contact-card { gap: 14px; }
+.ft-offices-cta { gap: 16px 22px; }
+.ft-cta-btns { margin-top: 2px; }
+.ft-cta-btns .btn { min-height: 44px; padding: 0 20px; font-size: 0.9rem; }
+.ft-grid { gap: clamp(22px, 3vw, 40px); padding-top: 36px; padding-bottom: 30px; }
+.footer-logo { padding: 8px 14px; }
+.footer-logo img { height: 34px; }
+.ft-brand p { margin-top: 14px; font-size: 0.9rem; line-height: 1.6; }
+.ft-follow { margin-top: 16px; }
+.ft-follow > span { margin-bottom: 8px; }
+.ft-social li > a { width: 34px; height: 34px; }
+.footer h4 { margin-bottom: 14px; font-size: 0.9rem; }
+.footer li { margin-bottom: 8px; font-size: 0.92rem; }
+.ft-offices { gap: 12px; }
+.ft-office .ft-addr { font-size: 0.86rem; line-height: 1.5; }
+.ft-office a { font-size: 0.88rem; }
+.ft-meta { margin-top: 12px; gap: 4px; font-size: 0.84rem; }
+.ft-trustbar li { padding: 14px 12px; font-size: 0.9rem; gap: 10px; }
+.ft-trustbar svg { width: 22px; height: 22px; }
+.ft-mark { font-size: clamp(3rem, 12vw, 8.5rem); padding-top: clamp(14px, 2vw, 26px); }
+.ft-bottom { padding-top: 14px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); font-size: 0.82rem; }
+.ft-top-btn { width: 34px; height: 34px; }
+.hs .footer.is-home .ft-grid { padding-top: 24px; }
+@media (max-width: 760px) { .ft-grid { padding-top: 30px; } .ft-trustbar li { padding: 12px 4px; } }
+@media (min-width: 1001px) {
+  .ft-grid { grid-template-columns: 1.25fr 0.5fr 0.8fr 2.2fr; }
+  .ft-offices { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+}

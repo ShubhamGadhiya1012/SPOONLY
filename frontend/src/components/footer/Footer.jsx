@@ -118,12 +118,12 @@ export default function Footer({ home = false }) {
       <Wordmark text={String(siteName).toUpperCase()} />
 
       <div className="ft-wrap ft-bottom">
-        <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
-        <span>Marketed by {s.marketed_by || s.company_name}</span>
-        <span className="ft-legal">{footerMenu.map((m) => <Link key={m.url} to={m.url}>{m.title}</Link>)}</span>
         <button type="button" className="ft-top-btn" onClick={toTop} aria-label="Back to top">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
         </button>
+        <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+        <span>Marketed by {s.marketed_by || s.company_name}</span>
+        <span className="ft-legal">{footerMenu.map((m) => <Link key={m.url} to={m.url}>{m.title}</Link>)}</span>
       </div>
     </footer>
   );
