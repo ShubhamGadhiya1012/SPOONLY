@@ -170,7 +170,7 @@ export default function Navbar() {
             <div className="sx-mega-in">
               <div className="sx-mega-cats">
                 <div className="sx-mega-head">
-                  <span>Our range</span>
+                  <span>Our range<em>{String(Math.min(cats.length, 9)).padStart(2, '0')} categories</em></span>
                   <Link to="/products" tabIndex={mega ? 0 : -1}>View all products <Arrow /></Link>
                 </div>
                 <div className="sx-mega-grid">
@@ -181,6 +181,7 @@ export default function Navbar() {
                         <b>{c.name}</b>
                         {c.description && <small>{c.description}</small>}
                       </span>
+                      <span className="sx-mega-arr" aria-hidden="true"><Arrow /></span>
                     </Link>
                   ))}
                 </div>
@@ -189,6 +190,7 @@ export default function Navbar() {
                 <span className="sx-mega-tag">Bulk &amp; custom orders</span>
                 <b>Your logo on every cup.</b>
                 <small>Tell us what you need, we send a quote within 24 hours.</small>
+                <span className="sx-mega-chips"><i>Custom print</i><i>Bulk pricing</i><i>24h quote</i></span>
                 <span className="sx-mega-go">Get a quote <Arrow /></span>
               </Link>
             </div>
