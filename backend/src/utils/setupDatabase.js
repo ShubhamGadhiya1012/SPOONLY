@@ -48,6 +48,8 @@ async function migrate(conn) {
   await conn.query("DELETE FROM team WHERE name IN ('Kunal Desai','Mira Joshi','Imran Qureshi')");
   // placeholder contact details from the first version
   // settings the website no longer uses (removed from the admin panel)
+  // catalogue PDF (Admin -> Settings -> General & Logo). INSERT IGNORE: only adds the rows when missing, never changes saved values
+  await conn.query("INSERT IGNORE INTO settings (setting_key, setting_value) VALUES ('catalog_pdf', ''), ('catalog_label', 'Get Catalogue')");
   await conn.query("DELETE FROM settings WHERE setting_key IN ('hero_cap_1','hero_cap_2','hero_cap_3','seo_keywords','seo_og_image','seo_ga_id')");
   await conn.query("UPDATE settings SET setting_value = '' WHERE (setting_key = 'contact_phone' AND setting_value = '+91 98765 43210') OR (setting_key = 'contact_email' AND setting_value = 'hello@spoonly.com') OR (setting_key IN ('instagram_url','facebook_url') AND setting_value IN ('https://instagram.com','https://facebook.com'))");
 }

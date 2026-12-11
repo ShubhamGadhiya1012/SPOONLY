@@ -20,6 +20,7 @@ exports.errorHandler = (err, req, res, next) => {
     message = `Database problem (${err.code}). Check MySQL is running and run "npm run db:setup" in the backend folder.`;
   } else if (err.name === 'MulterError') {
     status = 400;
+    if (err.code === 'LIMIT_FILE_SIZE') message = 'File is too large. Maximum size is 25 MB.';
   }
 
   if (env === 'production' && status === 500) message = 'Server error';

@@ -213,7 +213,7 @@ export const settingsForms = {
   },
   general: {
     chips: true,
-    title: 'General & Logo', description: 'Business name and logo shown across the website.',
+    title: 'General & Logo', description: 'Business name, logo and catalogue PDF shown across the website.',
     fields: [
       { type: 'heading', label: 'Brand' },
       { name: 'site_name', label: 'Brand name' }, { name: 'site_tagline', label: 'Tagline' },
@@ -224,6 +224,9 @@ export const settingsForms = {
       { type: 'heading', label: 'Logo & favicon' },
       { name: 'logo', label: 'Logo (upload your PNG here)', type: 'image', folder: 'general' },
       { name: 'favicon', label: 'Favicon (small square icon)', type: 'image', folder: 'general' },
+      { type: 'heading', label: 'Catalogue (PDF)' },
+      { name: 'catalog_pdf', label: 'Catalogue PDF (max 25 MB)', type: 'file', folder: 'catalog', help: 'Downloaded by the "Get Catalogue" button in the website menu bar. Remove it to hide the button.' },
+      { name: 'catalog_label', label: 'Menu button text', placeholder: 'Get Catalogue' },
     ],
   },
   contact: {

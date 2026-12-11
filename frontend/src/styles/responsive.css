@@ -7,7 +7,7 @@
 
 /* Tablet */
 @media (max-width: 900px) {
-  :root { --nav-h: 68px; }
+  :root { --nav-h: 60px; }
   .ft-cta { grid-template-columns: 1fr; }
   .footer .ft-cta h2 { max-width: none; }
   .mv { grid-template-columns: 1fr; }
@@ -19,7 +19,7 @@
 
 /* Phone */
 @media (max-width: 600px) {
-  :root { --nav-h: 64px; }
+  :root { --nav-h: 58px; }
   .ft-trustbar { grid-template-columns: repeat(3, 1fr); }
   .ft-trustbar li { flex-direction: column; gap: 10px; padding: 18px 4px; font-size: 0.86rem; text-align: center; }
   .ft-trustbar svg { width: 24px; height: 24px; }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import FormInput, { FontPairs } from './FormInput';
 import ImageUpload from './ImageUpload';
+import FileUpload from './FileUpload';
 import Loader from '../common/Loader';
 import { getErrorMessage } from '../../services/api';
 import { applyTheme } from '../../utils/theme';
@@ -115,6 +116,8 @@ export default function SettingsForm({ config, service, live = false, defaults =
                 ? <FontPairs key="pairs" heading={values.theme_font_heading} body={values.theme_font_body} onPick={(h, b) => { setValue('theme_font_heading', h); setValue('theme_font_body', b); }} />
                 : f.type === 'image'
                 ? <ImageUpload key={f.name} label={f.label} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />
+                : f.type === 'file'
+                ? <FileUpload key={f.name} label={f.label} help={f.help} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />
                 : <FormInput key={f.name} {...f} value={values[f.name]} onChange={setValue} />)}
             </div>
           </div>
@@ -142,6 +145,7 @@ export default function SettingsForm({ config, service, live = false, defaults =
           {config.fields.map((f, i) => {
             if (f.type === 'heading') return <h3 className="form-section" key={`h${i}`} style={grouped ? { gridColumn: '1 / -1' } : undefined}>{f.label}</h3>;
             if (f.type === 'image') return <ImageUpload key={f.name} label={f.label} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />;
+            if (f.type === 'file') return <FileUpload key={f.name} label={f.label} help={f.help} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />;
             return <FormInput key={f.name} {...f} value={values[f.name]} onChange={setValue} />;
           })}
         </div>

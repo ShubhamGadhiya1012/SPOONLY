@@ -4,17 +4,18 @@ USE `spoonly`;
 INSERT IGNORE INTO admins (name, email, password) VALUES
 ('Super Admin', 'admin@spoonly.com', '$2a$10$3jz0lCcjqo0RfD7NYJhEgettk3nuZe6Emyd9ke6j5X58DOxx7O5dm');
 
--- Brand text (refreshed every time you run "npm run db:setup")
-INSERT INTO settings (setting_key, setting_value) VALUES
+-- Brand text (added only when missing; never overwrites what was saved in the admin panel)
+INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 ('site_name', 'Spoonly'),
 ('site_tagline', 'Smart Way to Eat'),
 ('footer_text', 'Spoonly - Smart Way to Eat. Eco friendly disposable paper cutlery and tableware, manufactured by H K Hygiene LLP, Ahmedabad.'),
 ('seo_title', 'Spoonly - Smart Way to Eat | Eco Friendly Paper Cutlery'),
-('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.')
-ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
+('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.');
 
 -- Everything below can be edited in the admin panel (never overwritten by this script)
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
+('catalog_pdf', ''),
+('catalog_label', 'Get Catalogue'),
 ('company_name', 'H K Hygiene LLP'),
 ('contact_email', 'support@spoonly.in'),
 ('contact_phone', '+91 98258 50599'),
