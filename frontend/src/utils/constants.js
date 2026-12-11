@@ -55,6 +55,18 @@ export const SITE_DEFAULTS = {
   office2_phone: '+1 (201) 745-3303',
   office2_email: 'kailor6638@gmail.com',
 
+  // Home page photos + texts (Admin -> Settings -> Home Page)
+  home_hero_image: '/uploads/general/home-hero.jpg',
+  home_about_image: '/uploads/general/home-about.jpg',
+  home_custom_image: '/uploads/general/home-custom.jpg',
+  home_banner_image: '/uploads/general/home-banner.jpg',
+  home_eyebrow: 'Premium eco-friendly tableware',
+  home_range_title: 'Tableware for every table.',
+  home_range_text: 'Plates, bowls, cups and paper cutlery in one place. Strong, food safe and ready for bulk orders.',
+  home_custom_title: 'Your logo on every cup.',
+  home_custom_text: 'Bulk orders and custom printing for cafes, caterers, hotels and events. Tell us what you need and we send a quote within 24 hours.',
+  home_banner_text: 'From a single event to a monthly supply, we deliver on time with steady quality and fair prices.',
+
   // About / Mission / Vision (from the Spoonly catalogue)
   about_us_tagline: 'Sustainable Solutions for a Greener Tomorrow',
   about_us_1: 'Spoonly is a brand dedicated to delivering premium eco-friendly disposable tableware solutions for modern businesses and households. We specialize in high-quality paper cutlery and serveware that combine sustainability, durability, and elegant design.',
