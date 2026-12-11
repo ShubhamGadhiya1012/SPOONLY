@@ -40,7 +40,9 @@ module.exports = {
   office2_label: 'USA',
   office2_address: 'Kailor, 19 Greenridge Dr, Montville, NJ 07045, USA.',
   office2_phone: '+1 (201) 745-3303',
-  office2_email: 'kailor6638@gmail.com',
+  office2_email: 'care@kailorusa.com',
+  office2_website: 'www.kailorusa.com',
+  office1_website: 'www.freshmor.in',
 
   // Home page photos + texts (Admin -> Settings -> Home Page)
   home_hero_image: '/uploads/general/home-hero.jpg',

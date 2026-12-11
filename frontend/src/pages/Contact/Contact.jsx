@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import contactService from '../../services/contactService';
 import { getErrorMessage } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
-import { getOffices, telHref } from '../../utils/helpers';
+import { getOffices, telHref, webHref, webText } from '../../utils/helpers';
 import SocialLinks, { activeSocials } from '../../components/common/SocialLinks';
 import '../../styles/contact.css';
 
@@ -14,6 +14,7 @@ const I = {
   phone: <svg {...ico}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>,
   mail: <svg {...ico}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>,
   pin: <svg {...ico}><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>,
+  web: <svg {...ico}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>,
   clock: <svg {...ico}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
   user: <svg {...ico}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>,
   chat: <svg {...ico}><path d="M4 5h16v11H9l-5 4z" /></svg>,
@@ -99,6 +100,7 @@ export default function Contact() {
     office.phone && { k: 'Call us', v: office.phone, href: telHref(office.phone), icon: I.phone },
     hasWhatsApp && { k: 'WhatsApp', v: 'Chat with us', href: waLink('Hi SPOONLY, I would like to know more.'), icon: I.wa, ext: true },
     office.email && { k: 'Email us', v: office.email, href: `mailto:${office.email}`, icon: I.mail },
+    office.website && { k: 'Website', v: webText(office.website), href: webHref(office.website), icon: I.web, ext: true },
     office.address && { k: 'Visit us', v: office.address, icon: I.pin },
     s.working_hours && { k: 'Working hours', v: s.working_hours, icon: I.clock },
   ].filter(Boolean);
