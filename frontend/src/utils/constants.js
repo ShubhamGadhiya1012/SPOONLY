@@ -53,21 +53,7 @@ export const SITE_DEFAULTS = {
   office2_label: 'USA',
   office2_address: 'Kailor, 19 Greenridge Dr, Montville, NJ 07045, USA.',
   office2_phone: '+1 (201) 745-3303',
-  office2_email: 'care@kailorusa.com',
-  office2_website: 'www.kailorusa.com',
-  office1_website: 'www.freshmor.in',
-
-  // Home page photos + texts (Admin -> Settings -> Home Page)
-  home_hero_image: '/uploads/general/home-hero.jpg',
-  home_about_image: '/uploads/general/home-about.jpg',
-  home_custom_image: '/uploads/general/home-custom.jpg',
-  home_banner_image: '/uploads/general/home-banner.jpg',
-  home_eyebrow: 'Premium eco-friendly tableware',
-  home_range_title: 'Tableware for every table.',
-  home_range_text: 'Plates, bowls, cups and paper cutlery in one place. Strong, food safe and ready for bulk orders.',
-  home_custom_title: 'Your logo on every cup.',
-  home_custom_text: 'Bulk orders and custom printing for cafes, caterers, hotels and events. Tell us what you need and we send a quote within 24 hours.',
-  home_banner_text: 'From a single event to a monthly supply, we deliver on time with steady quality and fair prices.',
+  office2_email: 'kailor6638@gmail.com',
 
   // About / Mission / Vision (from the Spoonly catalogue)
   about_us_tagline: 'Sustainable Solutions for a Greener Tomorrow',

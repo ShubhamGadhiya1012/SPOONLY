@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import CountUp from '../../components/common/CountUp';
 import settingsService from '../../services/settingsService';
 import { TrustIcon } from '../../components/sections/AboutSections';
 import { useSite } from '../../context/SiteContext';
@@ -79,6 +80,7 @@ export default function About() {
   useReveal(root, team.length);
 
   const badges = String(s.about_badges || '').split(',').map((b) => b.trim()).filter(Boolean);
+  const stats = [1, 2, 3, 4].map((n) => ({ value: s[`stat_${n}_value`], label: s[`stat_${n}_label`] })).filter((x) => x.value);
   const points = toLines(s.mission_points);
   const story = [s.about_us_2, s.about_us_3, s.about_text_2].filter(Boolean);
 
@@ -95,9 +97,16 @@ export default function About() {
               <ul className="ab-badges">{badges.map((b) => <li key={b}><Check />{b}</li>)}</ul>
             )}
           </div>
-          {s.home_about_image && (
-            <div className="ab-hero-photo" data-r>
-              <img src={assetUrl(s.home_about_image)} alt={s.about_heading} />
+          {stats.length > 0 && (
+            <div className="ab-stats-wrap" data-r>
+              <div className="ab-stats">
+                {stats.map((x, i) => (
+                  <div className="ab-stat" key={x.label}>
+                    <b><CountUp value={x.value} delay={i * 120} /></b>
+                    <span>{x.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>

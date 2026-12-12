@@ -4,7 +4,7 @@ import { useSite } from '../../context/SiteContext';
 import productService from '../../services/productService';
 import { TrustIcon } from '../sections/AboutSections';
 import { getLenis } from '../../animations/smooth-scroll/LenisScroll';
-import { getOffices, telHref, webHref, webText } from '../../utils/helpers';
+import { getOffices, telHref } from '../../utils/helpers';
 import SocialLinks, { activeSocials } from '../common/SocialLinks';
 
 // Big brand wordmark at the bottom: the letters rise in once when it comes into view.
@@ -25,16 +25,6 @@ function Wordmark({ text }) {
 
 // Deep-green footer used on every page. On the home page the "Our reach" section above it already
 // has the View products / Contact / WhatsApp buttons, so the footer starts straight with the link columns there (home prop).
-// small line icons for the office details
-const fi = { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
-const FI = {
-  pin: <svg {...fi}><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>,
-  phone: <svg {...fi}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>,
-  mail: <svg {...fi}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>,
-  web: <svg {...fi}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>,
-  clock: <svg {...fi}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
-};
-
 export default function Footer({ home = false }) {
   const { siteName, logo, settings: s, headerMenu, footerMenu, waLink } = useSite();
   const [cats, setCats] = useState([]);
@@ -43,6 +33,7 @@ export default function Footer({ home = false }) {
 
   const wa = waLink('Hi SPOONLY, I would like to enquire about your tableware.');
   const waExternal = /^https?:/.test(wa);
+  const site = String(s.website_url || '').replace(/^https?:\/\//, '');
   const offices = getOffices(s);
 
   return (
@@ -105,14 +96,16 @@ export default function Footer({ home = false }) {
             {offices.map((o) => (
               <div className="ft-office" key={o.key}>
                 <span className="ft-oc-label">{o.label}</span>
-                {o.address && <p className="ft-row ft-addr"><i>{FI.pin}</i><span>{o.address}</span></p>}
-                {o.phone && <a className="ft-row" href={telHref(o.phone)} aria-label={`Call ${o.phone}`}><i>{FI.phone}</i><span>{o.phone}</span></a>}
-                {o.email && <a className="ft-row" href={`mailto:${o.email}`} aria-label={`Email ${o.email}`}><i>{FI.mail}</i><span>{o.email}</span></a>}
-                {o.website && <a className="ft-row" href={webHref(o.website)} target="_blank" rel="noopener noreferrer" aria-label={`Website ${webText(o.website)}`}><i>{FI.web}</i><span>{webText(o.website)}</span></a>}
-                {o.hours && <p className="ft-row"><i>{FI.clock}</i><span>{o.hours}</span></p>}
+                {o.address && <p className="ft-addr">{o.address}</p>}
+                {o.phone && <a href={telHref(o.phone)}>{o.phone}</a>}
+                {o.email && <a href={`mailto:${o.email}`}>{o.email}</a>}
               </div>
             ))}
           </div>
+          <ul className="ft-meta">
+            {site && <li><a href={`https://${site}`} target="_blank" rel="noopener noreferrer">{site}</a></li>}
+            {s.working_hours && <li>{s.working_hours}</li>}
+          </ul>
         </div>
       </div>
 

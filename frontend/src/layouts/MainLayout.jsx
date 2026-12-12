@@ -25,7 +25,7 @@ export default function MainLayout() {
       <main>
         <Outlet />
       </main>
-      <Footer />
+      {!isHome && <Footer />}
       <FloatingActions />
     </>
   );

@@ -6,7 +6,7 @@ import mediaService from '../../services/mediaService';
 import { getErrorMessage } from '../../services/api';
 import { formatBytes } from '../../utils/helpers';
 
-const FOLDERS = ['general', 'products', 'blogs', 'pages', 'team', 'catalog'];
+const FOLDERS = ['general', 'products', 'blogs', 'pages', 'team'];
 
 export default function MediaUpload() {
   const navigate = useNavigate();
@@ -59,7 +59,7 @@ export default function MediaUpload() {
         >
           <UploadCloud size={40} />
           <p><strong>Click to choose</strong> or drag & drop files here</p>
-          <small>JPG, PNG, WEBP, GIF, SVG, AVIF or PDF · max 25 MB each · up to 10 files</small>
+          <small>JPG, PNG, WEBP, GIF, SVG, AVIF or PDF · max 5 MB each · up to 10 files</small>
           <input ref={inputRef} type="file" multiple hidden accept="image/*,application/pdf" onChange={(e) => addFiles(e.target.files)} />
         </div>
 

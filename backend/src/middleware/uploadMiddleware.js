@@ -22,7 +22,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 25 * 1024 * 1024 }, // 25 MB (catalogue PDFs); images are small anyway
+  limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     if (allowed.includes(file.mimetype)) return cb(null, true);
     const err = new Error('Only images (jpg, png, webp, gif, svg, avif) and PDF files are allowed.');

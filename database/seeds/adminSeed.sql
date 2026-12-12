@@ -4,28 +4,17 @@ USE `spoonly`;
 INSERT IGNORE INTO admins (name, email, password) VALUES
 ('Super Admin', 'admin@spoonly.com', '$2a$10$3jz0lCcjqo0RfD7NYJhEgettk3nuZe6Emyd9ke6j5X58DOxx7O5dm');
 
--- Brand text (added only when missing; never overwrites what was saved in the admin panel)
-INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
+-- Brand text (refreshed every time you run "npm run db:setup")
+INSERT INTO settings (setting_key, setting_value) VALUES
 ('site_name', 'Spoonly'),
 ('site_tagline', 'Smart Way to Eat'),
 ('footer_text', 'Spoonly - Smart Way to Eat. Eco friendly disposable paper cutlery and tableware, manufactured by H K Hygiene LLP, Ahmedabad.'),
 ('seo_title', 'Spoonly - Smart Way to Eat | Eco Friendly Paper Cutlery'),
-('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.');
+('seo_description', 'Spoonly - Eco Friendly Disposable Paper Cutlery. Smart Way to Eat. 100% compostable and biodegradable paper spoons, forks and knives. FSC certified, BPA free.')
+ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
 
 -- Everything below can be edited in the admin panel (never overwritten by this script)
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
-('catalog_pdf', ''),
-('catalog_label', 'Get Catalogue'),
-('home_hero_image', '/uploads/general/home-hero.jpg'),
-('home_about_image', '/uploads/general/home-about.jpg'),
-('home_custom_image', '/uploads/general/home-custom.jpg'),
-('home_banner_image', '/uploads/general/home-banner.jpg'),
-('home_eyebrow', 'Premium eco-friendly tableware'),
-('home_range_title', 'Tableware for every table.'),
-('home_range_text', 'Plates, bowls, cups and paper cutlery in one place. Strong, food safe and ready for bulk orders.'),
-('home_custom_title', 'Your logo on every cup.'),
-('home_custom_text', 'Bulk orders and custom printing for cafes, caterers, hotels and events. Tell us what you need and we send a quote within 24 hours.'),
-('home_banner_text', 'From a single event to a monthly supply, we deliver on time with steady quality and fair prices.'),
 ('company_name', 'H K Hygiene LLP'),
 ('contact_email', 'support@spoonly.in'),
 ('contact_phone', '+91 98258 50599'),

@@ -150,9 +150,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .image-upload { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .image-drop { width: 100%; height: 140px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--bg); color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; }
 .image-drop:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
-.file-upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--blue-dark); }
-.file-upload .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: inherit; text-decoration: underline; }
-.file-drop { height: 100px; }
 .image-preview { position: relative; width: 100%; }
 .image-preview img { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); display: block; }
 .image-preview .icon-btn { position: absolute; top: 8px; right: 8px; background: #fff; box-shadow: var(--shadow); }

@@ -29,15 +29,7 @@ if (env.env !== 'test') app.use(morgan('dev'));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// ?download=1 makes the browser save the file (used by the "Get Catalogue" button)
-app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
-  setHeaders: (res, filePath) => {
-    if (res.req && res.req.query && res.req.query.download !== undefined) {
-      const name = (res.req.query.name || path.basename(filePath)).toString().replace(/[^\w .-]/g, '');
-      res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
-    }
-  },
-}));
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'Spoonly API is running 🚀' }));
 

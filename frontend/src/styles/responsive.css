@@ -7,7 +7,7 @@
 
 /* Tablet */
 @media (max-width: 900px) {
-  :root { --nav-h: 60px; }
+  :root { --nav-h: 68px; }
   .ft-cta { grid-template-columns: 1fr; }
   .footer .ft-cta h2 { max-width: none; }
   .mv { grid-template-columns: 1fr; }
@@ -19,11 +19,14 @@
 
 /* Phone */
 @media (max-width: 600px) {
-  :root { --nav-h: 58px; }
+  :root { --nav-h: 64px; }
   .ft-trustbar { grid-template-columns: repeat(3, 1fr); }
   .ft-trustbar li { flex-direction: column; gap: 10px; padding: 18px 4px; font-size: 0.86rem; text-align: center; }
   .ft-trustbar svg { width: 24px; height: 24px; }
   .grid.grid-4.compact { grid-template-columns: repeat(2, 1fr); }
+  .pcard-body { padding: 12px 12px 14px; }
+  .pcard-body h3 { font-size: 0.95rem; }
+  .pcard-specs { font-size: 0.76rem; }
   .ft-cta-btns { width: 100%; }
   .ft-cta-btns .btn { flex: 1 1 100%; }
   .ft-bottom { flex-direction: column; }
