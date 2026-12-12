@@ -4,7 +4,6 @@ import Container from '../../components/common/Container';
 import PrimaryButton from '../../components/buttons/PrimaryButton';
 import ProductCard from '../../components/cards/ProductCard';
 import Gallery from '../../components/common/Gallery';
-import HeroModel from '../../animations/three/HeroModel';
 import productService from '../../services/productService';
 import { useSite } from '../../context/SiteContext';
 import { formatPrice, parseSpecs, productImages } from '../../utils/helpers';
@@ -15,7 +14,6 @@ export default function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [state, setState] = useState('loading'); // loading | ok | missing
-  const [tab, setTab] = useState('photos');
   const [info0, setInfoTab] = useState('about');
 
   useEffect(() => {
@@ -23,7 +21,6 @@ export default function ProductDetails() {
     productService.getBySlug(slug)
       .then((p) => {
         setProduct(p);
-        setTab(productImages(p).length || Number(p.show_3d) === 0 ? 'photos' : '3d');
         setState('ok');
         document.title = `${p.name} | Spoonly`;
       })
@@ -42,7 +39,6 @@ export default function ProductDetails() {
   }
 
   const imgs = productImages(product);
-  const has3d = Number(product.show_3d) !== 0;   // Admin -> Products -> "3D view"
   const specs = parseSpecs(product.specs);
   const keySpecs = specs.filter((x) => x.label).slice(0, 3);
   const hasDesc = Boolean(product.description);
@@ -64,17 +60,9 @@ export default function ProductDetails() {
         <Container>
           <div className="pdx-grid">
             <div className="pdx-media">
-              {imgs.length > 0 && has3d && (
-                <div className="pdx-switch" role="tablist">
-                  <button type="button" role="tab" aria-selected={tab === 'photos'} className={tab === 'photos' ? 'is-on' : ''} onClick={() => setTab('photos')}>Photos</button>
-                  <button type="button" role="tab" aria-selected={tab === '3d'} className={tab === '3d' ? 'is-on' : ''} onClick={() => setTab('3d')}>3D view</button>
-                </div>
-              )}
-              {imgs.length > 0 && (tab === 'photos' || !has3d)
+              {imgs.length > 0
                 ? <Gallery images={imgs} alt={product.name} />
-                : has3d
-                  ? <HeroModel kind={product.model_3d || product.category_model || 'plate'} color={product.model_color || 'blue'} variant={product.name} />
-                  : <div className="viewer no-photo"><span>Photos coming soon</span></div>}
+                : <div className="viewer no-photo"><span>Photos coming soon</span></div>}
             </div>
 
             <div className="pdx-info">

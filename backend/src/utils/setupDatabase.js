@@ -47,6 +47,9 @@ async function migrate(conn) {
   await conn.query("DELETE FROM testimonials WHERE name IN ('Aarti Shah','Rahul Mehta','Neha Patel')");
   await conn.query("DELETE FROM team WHERE name IN ('Kunal Desai','Mira Joshi','Imran Qureshi')");
   // placeholder contact details from the first version
+  // 4th number: "10+ Years of trust" was dropped; only replaced while it still has that old text
+  await conn.query("UPDATE settings SET setting_value = '100%' WHERE setting_key = 'stat_4_value' AND setting_value = '10+'");
+  await conn.query("UPDATE settings SET setting_value = 'Biodegradable' WHERE setting_key = 'stat_4_label' AND setting_value = 'Years of trust'");
   // settings the website no longer uses (removed from the admin panel)
   await conn.query("DELETE FROM settings WHERE setting_key IN ('hero_cap_1','hero_cap_2','hero_cap_3','seo_keywords','seo_og_image','seo_ga_id')");
   await conn.query("UPDATE settings SET setting_value = '' WHERE (setting_key = 'contact_phone' AND setting_value = '+91 98765 43210') OR (setting_key = 'contact_email' AND setting_value = 'hello@spoonly.com') OR (setting_key IN ('instagram_url','facebook_url') AND setting_value IN ('https://instagram.com','https://facebook.com'))");

@@ -3,7 +3,7 @@ const { success } = require('../utils/responseHandler');
 
 exports.stats = async (req, res, next) => {
   try {
-    const tables = ['products', 'categories', 'blogs', 'pages', 'testimonials', 'team', 'contacts', 'media'];
+    const tables = ['products', 'categories', 'blogs', 'pages', 'testimonials', 'item_details', 'contacts', 'media'];
     const counts = {};
     for (const t of tables) {
       const [[r]] = await pool.query(`SELECT COUNT(*) AS c FROM ${t}`);

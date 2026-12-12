@@ -7,6 +7,21 @@ import { getLenis } from '../../animations/smooth-scroll/LenisScroll';
 import { getOffices, telHref } from '../../utils/helpers';
 import SocialLinks, { activeSocials } from '../common/SocialLinks';
 
+// small line icons for the office details
+const ip = { viewBox: '0 0 24 24', width: 15, height: 15, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+const FI = {
+  pin: <svg {...ip}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>,
+  phone: <svg {...ip}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>,
+  mail: <svg {...ip}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>,
+  web: <svg {...ip}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
+  clock: <svg {...ip}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
+};
+const webHref = (w) => (/^https?:\/\//i.test(w) ? w : `https://${w}`);
+const webText = (w) => String(w).replace(/^https?:\/\//i, '').replace(/\/$/, '');
+
+// logo colours: SP blue, OO green, NLY orange (Admin -> Theme & Fonts brand colours)
+const markColor = (i) => (i < 2 ? 'var(--blue)' : i < 4 ? 'var(--green)' : 'var(--orange)');
+
 // Big brand wordmark at the bottom: the letters rise in once when it comes into view.
 function Wordmark({ text }) {
   const ref = useRef(null);
@@ -18,7 +33,7 @@ function Wordmark({ text }) {
   }, []);
   return (
     <div className="ft-mark" ref={ref} aria-hidden="true">
-      {[...String(text)].map((c, i) => <span key={i} style={{ '--i': i }}>{c}</span>)}
+      {[...String(text)].map((c, i) => <span key={i} style={{ '--i': i, '--c': markColor(i) }}>{c}</span>)}
     </div>
   );
 }
@@ -33,7 +48,6 @@ export default function Footer({ home = false }) {
 
   const wa = waLink('Hi SPOONLY, I would like to enquire about your tableware.');
   const waExternal = /^https?:/.test(wa);
-  const site = String(s.website_url || '').replace(/^https?:\/\//, '');
   const offices = getOffices(s);
 
   return (
@@ -93,19 +107,19 @@ export default function Footer({ home = false }) {
         <div>
           <h4>Our offices</h4>
           <div className="ft-offices">
-            {offices.map((o) => (
+            {offices.map((o, i) => (
               <div className="ft-office" key={o.key}>
                 <span className="ft-oc-label">{o.label}</span>
-                {o.address && <p className="ft-addr">{o.address}</p>}
-                {o.phone && <a href={telHref(o.phone)}>{o.phone}</a>}
-                {o.email && <a href={`mailto:${o.email}`}>{o.email}</a>}
+                <ul className="ft-ci">
+                  {o.address && <li className="ft-addr">{FI.pin}<span>{o.address}</span></li>}
+                  {o.phone && <li>{FI.phone}<a href={telHref(o.phone)} aria-label={`Call ${o.phone}`}>{o.phone}</a></li>}
+                  {o.email && <li>{FI.mail}<a href={`mailto:${o.email}`} aria-label={`Email ${o.email}`}>{o.email}</a></li>}
+                  {o.website && <li>{FI.web}<a href={webHref(o.website)} target="_blank" rel="noopener noreferrer">{webText(o.website)}</a></li>}
+                  {i === 0 && s.working_hours && <li>{FI.clock}<span>{s.working_hours}</span></li>}
+                </ul>
               </div>
             ))}
           </div>
-          <ul className="ft-meta">
-            {site && <li><a href={`https://${site}`} target="_blank" rel="noopener noreferrer">{site}</a></li>}
-            {s.working_hours && <li>{s.working_hours}</li>}
-          </ul>
         </div>
       </div>
 

@@ -150,6 +150,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .image-upload { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .image-drop { width: 100%; height: 140px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--bg); color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; }
 .image-drop:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
+.file-upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--blue-dark); }
+.file-upload .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: inherit; text-decoration: underline; }
+.file-drop { height: 100px; }
 .image-preview { position: relative; width: 100%; }
 .image-preview img { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); display: block; }
 .image-preview .icon-btn { position: absolute; top: 8px; right: 8px; background: #fff; box-shadow: var(--shadow); }
@@ -520,3 +523,25 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px var(--blue-sof
 }
 @media (max-width: 420px) { .auth-page:not(.single) .auth-form-wrap { padding: 8px 10px 12px; } }
 @media (min-width: 901px) and (max-width: 1100px) { .auth-aside { padding: 28px; } .auth-copy h2 { font-size: 24px; } }
+
+/* shaped photo slots (home hero: desktop 16:9 + phone 9:16) */
+.photo-slot { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+.photo-slot.wide { flex-direction: column; }
+.sec-fields > .photo-slot { margin-bottom: 12px; }
+.ps-frame { position: relative; flex: none; overflow: hidden; border-radius: var(--r-sm); border: 1px solid var(--border); background: #1d1a17; }
+.photo-slot.wide .ps-frame { width: 100%; aspect-ratio: 16 / 9; }
+.photo-slot.tall .ps-frame { width: 132px; aspect-ratio: 9 / 16; }
+.ps-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ps-frame .icon-btn { position: absolute; top: 6px; right: 6px; background: #fff; box-shadow: var(--shadow); }
+.ps-empty { width: 100%; height: 100%; border: 2px dashed var(--border); border-radius: var(--r-sm); background: #fff; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 12px; }
+.ps-empty:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
+.ps-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.ps-info label { margin: 0; font-weight: 600; }
+.ps-info .help { margin: 0 0 6px; }
+.ps-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--blue-dark); background: var(--blue-soft); padding: 2px 8px; border-radius: 99px; }
+.photo-slot.wide .ps-info { width: 100%; }
+.photo-slot.tall { flex-direction: column; align-items: center; text-align: center; }
+.photo-slot.tall .ps-frame { width: 176px; }
+.photo-slot.tall .ps-info { align-items: center; max-width: 340px; }
+@media (max-width: 700px) { .photo-slot.tall .ps-frame { width: 150px; } }
+.sec-fields > .form-group:has(.gallery) { grid-column: 1 / -1; }

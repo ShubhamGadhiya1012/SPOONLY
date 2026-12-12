@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-// Product photo gallery: big picture, thumbnails, swipe on phones, full screen view with keyboard arrows
+// Product photo gallery, no side arrows:
+//   desktop: a column of thumbnails beside the big photo (hover or click a thumbnail to show it)
+//   phone:   swipe the photo, dots underneath show where you are
+//   click the photo for full screen: swipe / keyboard arrows, thumbnails along the bottom
 export default function Gallery({ images = [], alt = '' }) {
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
@@ -36,36 +40,53 @@ export default function Gallery({ images = [], alt = '' }) {
     },
   };
 
+  const thumbs = (cls) => (
+    <div className={cls}>
+      {images.map((src, k) => (
+        <button
+          type="button" key={src + k} className={`g-thumb ${k === i ? 'active' : ''}`}
+          onClick={(e) => { e.stopPropagation(); setI(k); }} onMouseEnter={() => setI(k)}
+          aria-label={`Photo ${k + 1}`} aria-current={k === i ? 'true' : undefined}
+        >
+          <img src={src} alt="" loading="lazy" />
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="gallery">
-      <div className="g-main" onClick={() => setOpen(true)} {...swipe} role="button" tabIndex={0} aria-label="Open photo full screen" onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}>
-        <img src={images[i]} alt={`${alt} ${i + 1}`} />
+    <div className={`gallery ${n > 1 ? 'has-thumbs' : ''}`}>
+      {n > 1 && thumbs('g-thumbs')}
+      <div className="g-stage">
+        <div className="g-main" onClick={() => setOpen(true)} {...swipe} role="button" tabIndex={0} aria-label="Open photo full screen" onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}>
+          <img key={i} src={images[i]} alt={`${alt} ${i + 1}`} />
+          {n > 1 && <span className="g-count">{i + 1} / {n}</span>}
+          <span className="g-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4M11 8v6M8 11h6" /></svg>
+          </span>
+        </div>
         {n > 1 && (
-          <>
-            <button type="button" className="g-nav prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1); }}>‹</button>
-            <button type="button" className="g-nav next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1); }}>›</button>
-            <span className="g-count">{i + 1} / {n}</span>
-          </>
+          <div className="g-dots">
+            {images.map((src, k) => (
+              <button type="button" key={src + k} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`Photo ${k + 1}`} />
+            ))}
+          </div>
         )}
       </div>
-      {n > 1 && (
-        <div className="g-thumbs">
-          {images.map((src, k) => (
-            <button type="button" key={src + k} className={`g-thumb ${k === i ? 'active' : ''}`} onClick={() => setI(k)} aria-label={`Photo ${k + 1}`}>
-              <img src={src} alt="" loading="lazy" />
-            </button>
-          ))}
-        </div>
-      )}
 
-      {open && (
+      {/* rendered on <body>: the sticky photo column would otherwise keep it under the navbar */}
+      {open && createPortal(
         <div className="lightbox" onClick={() => setOpen(false)} {...swipe}>
           <button type="button" className="lb-close" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
-          {n > 1 && <button type="button" className="g-nav prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1); }}>‹</button>}
-          <img src={images[i]} alt={`${alt} ${i + 1}`} onClick={(e) => e.stopPropagation()} />
-          {n > 1 && <button type="button" className="g-nav next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1); }}>›</button>}
-          <span className="lb-count">{i + 1} / {n}</span>
-        </div>
+          <img key={i} src={images[i]} alt={`${alt} ${i + 1}`} onClick={(e) => e.stopPropagation()} />
+          {n > 1 && (
+            <div className="lb-foot" onClick={(e) => e.stopPropagation()}>
+              <span className="lb-count">{i + 1} / {n}</span>
+              {thumbs('lb-thumbs')}
+            </div>
+          )}
+        </div>,
+        document.body,
       )}
     </div>
   );

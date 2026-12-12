@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { getLogo } from '../../utils/helpers';
 import {
   LayoutDashboard, FileText, Package, Tags, Newspaper, MessageSquareQuote, Users, Inbox,
-  Image, Menu as MenuIcon, Search, Settings, Phone, Share2, X, Palette, Home,
+  Image, Menu as MenuIcon, Search, Settings, Phone, Share2, X, Palette, Home, Award, LayoutList,
 } from 'lucide-react';
 
 const groups = [
@@ -27,7 +27,8 @@ const groups = [
     title: 'People',
     items: [
       { to: '/testimonials', label: 'Testimonials', icon: MessageSquareQuote },
-      { to: '/team', label: 'Team', icon: Users },
+      { to: '/item-details', label: 'Item Details', icon: LayoutList },
+      { to: '/certifications', label: 'Certifications', icon: Award },
       { to: '/contacts', label: 'Contact Messages', icon: Inbox },
     ],
   },

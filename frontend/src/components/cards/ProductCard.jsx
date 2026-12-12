@@ -20,7 +20,7 @@ const ICONS = {
 // two key sizes as a fine-line list, price / quote and a round arrow button.
 export default function ProductCard({ product }) {
   const imgs = productImages(product);
-  const kind = product.model_3d || product.category_model || 'plate';
+  const kind = product.category_model || 'plate'; // placeholder icon when there is no photo
   const specs = parseSpecs(product.specs).filter((x) => x.label).slice(0, 2);
   return (
     <Link to={`/products/${product.slug}`} className="pcard" aria-label={product.name}>
@@ -29,7 +29,6 @@ export default function ProductCard({ product }) {
           ? <img className="a" src={imgs[0]} alt={product.name} loading="lazy" />
           : <div className="ph">{ICONS[kind] || ICONS.plate}</div>}
         {imgs[1] && <img className="b" src={imgs[1]} alt="" loading="lazy" />}
-        {Number(product.show_3d) !== 0 && <span className="count">3D view</span>}
       </div>
       <div className="pcard-body">
         {product.category_name && <span className="tag">{product.category_name}</span>}

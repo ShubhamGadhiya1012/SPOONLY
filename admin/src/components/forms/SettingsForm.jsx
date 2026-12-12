@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import FormInput, { FontPairs } from './FormInput';
 import ImageUpload from './ImageUpload';
+import ImageGallery from './ImageGallery';
+import FileUpload from './FileUpload';
 import Loader from '../common/Loader';
 import { getErrorMessage } from '../../services/api';
 import { applyTheme } from '../../utils/theme';
@@ -10,6 +12,9 @@ import { applyTheme } from '../../utils/theme';
 // live     -> changes are shown on this admin panel straight away (Theme page)
 // defaults -> adds a "Reset to default" button
 // preview  -> extra content shown above the form
+// gallery fields are saved as one setting: image paths, one per line
+const toList = (v) => String(v || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
 export default function SettingsForm({ config, service, live = false, defaults = null, preview = null }) {
   const [values, setValues] = useState({});
   const [loading, setLoading] = useState(true);
@@ -114,7 +119,11 @@ export default function SettingsForm({ config, service, live = false, defaults =
               {sec.fields.map((f) => f.type === 'fontpairs'
                 ? <FontPairs key="pairs" heading={values.theme_font_heading} body={values.theme_font_body} onPick={(h, b) => { setValue('theme_font_heading', h); setValue('theme_font_body', b); }} />
                 : f.type === 'image'
-                ? <ImageUpload key={f.name} label={f.label} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />
+                ? <ImageUpload key={f.name} label={f.label} help={f.help} shape={f.shape} tag={f.tag} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />
+                : f.type === 'gallery'
+                ? <ImageGallery key={f.name} label={f.label} help={f.help} max={f.max} folder={f.folder} value={toList(values[f.name])} onChange={(l) => setValue(f.name, l.join('\n'))} />
+                : f.type === 'file'
+                ? <FileUpload key={f.name} label={f.label} help={f.help} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />
                 : <FormInput key={f.name} {...f} value={values[f.name]} onChange={setValue} />)}
             </div>
           </div>
@@ -141,7 +150,9 @@ export default function SettingsForm({ config, service, live = false, defaults =
         <div className={grouped ? 'color-grid' : 'sec-fields'}>
           {config.fields.map((f, i) => {
             if (f.type === 'heading') return <h3 className="form-section" key={`h${i}`} style={grouped ? { gridColumn: '1 / -1' } : undefined}>{f.label}</h3>;
-            if (f.type === 'image') return <ImageUpload key={f.name} label={f.label} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />;
+            if (f.type === 'image') return <ImageUpload key={f.name} label={f.label} help={f.help} shape={f.shape} tag={f.tag} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />;
+            if (f.type === 'gallery') return <ImageGallery key={f.name} label={f.label} help={f.help} max={f.max} folder={f.folder} value={toList(values[f.name])} onChange={(l) => setValue(f.name, l.join('\n'))} />;
+            if (f.type === 'file') return <FileUpload key={f.name} label={f.label} help={f.help} value={values[f.name]} folder={f.folder} onChange={(v) => setValue(f.name, v)} />;
             return <FormInput key={f.name} {...f} value={values[f.name]} onChange={setValue} />;
           })}
         </div>

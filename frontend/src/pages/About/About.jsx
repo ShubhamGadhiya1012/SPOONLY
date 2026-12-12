@@ -7,8 +7,8 @@ import { useSite } from '../../context/SiteContext';
 import { assetUrl, toLines } from '../../utils/helpers';
 import '../../styles/about.css';
 
-// About page, compact and light: hero + counters, story, mission & vision, why us, team (max 3 cards), call-to-action.
-// Texts come from Admin -> Settings, the team from Admin -> Team. Blocks only fade up once on scroll.
+// About page, compact and light: hero + counters, story, mission & vision, why us, item details, call-to-action.
+// Texts come from Admin -> Settings, the item details from Admin -> Item Details. Blocks only fade up once on scroll.
 const ico = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const WHY = [
   { title: 'Eco friendly', text: 'Compostable, biodegradable paper cutlery that replaces plastic without compromise.',
@@ -21,31 +21,18 @@ const WHY = [
     icon: <svg viewBox="0 0 24 24" {...ico}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></svg> },
 ];
 const Check = () => <svg viewBox="0 0 20 20" {...ico} strokeWidth={2}><path d="M5 10.5l3.2 3L15 7" /></svg>;
-const LinkedIn = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z" />
-  </svg>
-);
-
-const Person = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4" /><path d="M3.5 24c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
-);
-
-function TeamCard({ m, i }) {
-  const [bad, setBad] = useState(false); // photo file missing -> show the profile icon
+function ItemCard({ it, i }) {
+  const [bad, setBad] = useState(false); // image file missing -> the card shows without it
   return (
-    <article className={`ab-member c${i % 3}`}>
-      <div className="ab-avatar">
-        {m.image && !bad ? <img src={assetUrl(m.image)} alt="" loading="lazy" onError={() => setBad(true)} /> : <Person />}
-      </div>
-      <div className="ab-meta">
-        <h3>{m.name}</h3>
-        {m.designation && <span>{m.designation}</span>}
-        {m.bio && <p>{m.bio}</p>}
-      </div>
-      {m.linkedin && (
-        <a className="ab-in" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}><LinkedIn /></a>
+    <article className={`ab-item c${i % 3}`} data-r>
+      {it.image && !bad && (
+        <div className="ab-item-img"><img src={assetUrl(it.image)} alt="" loading="lazy" onError={() => setBad(true)} /></div>
       )}
+      <div className="ab-item-body">
+        <small>{String(i + 1).padStart(2, '0')}</small>
+        <h3>{it.title}</h3>
+        {it.details && <p>{it.details}</p>}
+      </div>
     </article>
   );
 }
@@ -71,13 +58,13 @@ function useReveal(root, dep) {
 export default function About() {
   const root = useRef(null);
   const { settings: s, waLink } = useSite();
-  const [team, setTeam] = useState([]);
+  const [items, setItems] = useState([]);
 
   useEffect(() => {
     document.title = `About | ${s.site_name || 'Spoonly'}`;
-    settingsService.getTeam().then((r) => setTeam((r || []).slice(0, 3))).catch(() => {});
+    settingsService.getItemDetails().then((r) => setItems(r || [])).catch(() => {});
   }, []); // eslint-disable-line
-  useReveal(root, team.length);
+  useReveal(root, items.length);
 
   const badges = String(s.about_badges || '').split(',').map((b) => b.trim()).filter(Boolean);
   const stats = [1, 2, 3, 4].map((n) => ({ value: s[`stat_${n}_value`], label: s[`stat_${n}_label`] })).filter((x) => x.value);
@@ -176,16 +163,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* 5. team: up to 3 compact cards */}
-      {team.length > 0 && (
+      {/* 5. item details: heading + details + image each (Admin -> Item Details) */}
+      {items.length > 0 && (
         <section className="ab-sec">
           <div className="ab-wrap">
             <div className="ab-head" data-r>
-              <span className="ab-eyebrow">Our team</span>
-              <h2>The people behind {s.site_name}</h2>
+              <span className="ab-eyebrow">{s.items_eyebrow}</span>
+              <h2>{s.items_title}</h2>
             </div>
-            <div className="ab-team">
-              {team.map((m, i) => <TeamCard key={m.id ?? i} m={m} i={i} />)}
+            <div className="ab-items">
+              {items.map((it, i) => <ItemCard key={it.id ?? i} it={it} i={i} />)}
             </div>
           </div>
         </section>

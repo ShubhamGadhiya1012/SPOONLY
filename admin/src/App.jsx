@@ -22,9 +22,12 @@ import BlogEdit from './pages/Blogs/BlogEdit';
 import TestimonialList from './pages/Testimonials/TestimonialList';
 import TestimonialCreate from './pages/Testimonials/TestimonialCreate';
 import TestimonialEdit from './pages/Testimonials/TestimonialEdit';
-import TeamList from './pages/Team/TeamList';
-import TeamCreate from './pages/Team/TeamCreate';
-import TeamEdit from './pages/Team/TeamEdit';
+import ItemDetailList from './pages/ItemDetails/ItemDetailList';
+import ItemDetailCreate from './pages/ItemDetails/ItemDetailCreate';
+import ItemDetailEdit from './pages/ItemDetails/ItemDetailEdit';
+import CertificationList from './pages/Certifications/CertificationList';
+import CertificationCreate from './pages/Certifications/CertificationCreate';
+import CertificationEdit from './pages/Certifications/CertificationEdit';
 import ContactList from './pages/Contacts/ContactList';
 import ContactDetails from './pages/Contacts/ContactDetails';
 import MediaLibrary from './pages/Media/MediaLibrary';
@@ -72,9 +75,12 @@ export default function App() {
           <Route path="/testimonials/create" element={<TestimonialCreate />} />
           <Route path="/testimonials/:id/edit" element={<TestimonialEdit />} />
 
-          <Route path="/team" element={<TeamList />} />
-          <Route path="/team/create" element={<TeamCreate />} />
-          <Route path="/team/:id/edit" element={<TeamEdit />} />
+          <Route path="/item-details" element={<ItemDetailList />} />
+          <Route path="/item-details/create" element={<ItemDetailCreate />} />
+          <Route path="/item-details/:id/edit" element={<ItemDetailEdit />} />
+          <Route path="/certifications" element={<CertificationList />} />
+          <Route path="/certifications/create" element={<CertificationCreate />} />
+          <Route path="/certifications/:id/edit" element={<CertificationEdit />} />
 
           <Route path="/contacts" element={<ContactList />} />
           <Route path="/contacts/:id" element={<ContactDetails />} />

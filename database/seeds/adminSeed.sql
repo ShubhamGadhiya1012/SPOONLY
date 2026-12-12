@@ -34,7 +34,7 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 ('stat_1_value', '100+'), ('stat_1_label', 'Products'),
 ('stat_2_value', '500+'), ('stat_2_label', 'Happy clients'),
 ('stat_3_value', '25+'), ('stat_3_label', 'Cities served'),
-('stat_4_value', '10+'), ('stat_4_label', 'Years of trust'),
+('stat_4_value', '100%'), ('stat_4_label', 'Biodegradable'),
 ('cta_heading', 'Make every serving special with SPOONLY.'),
 
 ('theme_blue', '#17A8CE'), ('theme_green', '#9BBA33'), ('theme_orange', '#F28B30'),
@@ -73,3 +73,25 @@ Product information may change without notice. Please contact us to confirm avai
 
 Changes
 We may update these terms from time to time. Continued use of the website means you accept the updated terms.', 'active');
+
+-- first certificate (only while the list is empty; add / change logos in Admin -> Certifications)
+INSERT INTO certifications (name, subtitle, image, sort_order)
+SELECT 'ISO 9001:2015', 'Quality Management System', '/uploads/certifications/iso-9001-2015.svg', 1 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM certifications);
+-- the other certificates, each added once by name
+INSERT INTO certifications (name, subtitle, image, sort_order)
+SELECT * FROM (
+  SELECT 'FSC Certified' AS name, 'Responsibly sourced paper' AS subtitle, '/uploads/certifications/fsc-certified.svg' AS image, 2 AS sort_order UNION ALL
+  SELECT 'BPA Free', 'Safe for food and drinks', '/uploads/certifications/bpa-free.svg', 3 UNION ALL
+  SELECT 'Food Grade Safe', 'Safe for direct food contact', '/uploads/certifications/food-grade.svg', 4 UNION ALL
+  SELECT '100% Compostable', 'Biodegradable, plastic-free materials', '/uploads/certifications/compostable.svg', 5
+) AS c WHERE NOT EXISTS (SELECT 1 FROM certifications x WHERE x.name = c.name);
+
+-- About page "Item details" (only while the list is empty; edit in Admin -> Item Details)
+INSERT INTO item_details (title, details, image, sort_order)
+SELECT * FROM (
+  SELECT 'Strong, Durable & Leak-Resistant' AS title, 'Thick, firm tableware that holds curries, gravies and liquids without bending, soaking through or leaking, from the first bite to the last.' AS details, '/uploads/items/leak-resistant.svg' AS image, 1 AS sort_order UNION ALL
+  SELECT 'Perfect for Hot & Cold Food', 'Serve hot dal, soups and chai or chilled desserts and drinks. No melting, no smell and no change in taste.', '/uploads/items/hot-cold.svg', 2 UNION ALL
+  SELECT 'Saves Washing Time & Water', 'Serve, use and dispose. No dishwashing after events and parties, so you save time, labour and litres of water.', '/uploads/items/saves-water.svg', 3 UNION ALL
+  SELECT 'Compostable & Plastic-Free', 'Made from biodegradable, responsibly sourced materials that return to nature, a clean swap for single-use plastic.', '/uploads/items/compostable.svg', 4
+) AS i WHERE NOT EXISTS (SELECT 1 FROM item_details);

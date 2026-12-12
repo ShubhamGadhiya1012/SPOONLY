@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const uploadsRoot = path.join(__dirname, '../../uploads');
-const folders = ['products', 'blogs', 'pages', 'team', 'general'];
+const folders = ['products', 'blogs', 'pages', 'team', 'general', 'catalog', 'certifications', 'items'];
 
 // url looks like /uploads/products/abc.jpg
 function removeUploaded(url) {

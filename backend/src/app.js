@@ -29,7 +29,16 @@ if (env.env !== 'test') app.use(morgan('dev'));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+// ?download=1 makes the browser save the file instead of opening it (website "Catalogue" button)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
+  setHeaders: (res, filePath) => {
+    const q = res.req && res.req.query;
+    if (q && q.download !== undefined) {
+      const name = String(q.name || path.basename(filePath)).replace(/[^\w .-]/g, '') || 'download';
+      res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
+    }
+  },
+}));
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'Spoonly API is running 🚀' }));
 
@@ -41,6 +50,8 @@ app.use('/api/categories', require('./routes/categoryRoutes'));
 app.use('/api/blogs', require('./routes/blogRoutes'));
 app.use('/api/testimonials', require('./routes/testimonialRoutes'));
 app.use('/api/team', require('./routes/teamRoutes'));
+app.use('/api/certifications', require('./routes/certificationRoutes'));
+app.use('/api/item-details', require('./routes/itemDetailRoutes'));
 app.use('/api/contacts', require('./routes/contactRoutes'));
 app.use('/api/media', require('./routes/mediaRoutes'));
 app.use('/api/menus', require('./routes/menuRoutes'));

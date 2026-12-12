@@ -42,7 +42,7 @@
   --radius-btn: 0px;    /* buttons and chips      (Admin -> Theme & Fonts)  default = square corners */
 
   --container: 1240px;
-  --nav-h: 76px;
+  --nav-h: 64px;
   --stripe: linear-gradient(90deg, var(--blue) 0 33.33%, var(--green) 33.33% 66.66%, var(--orange) 66.66% 100%);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

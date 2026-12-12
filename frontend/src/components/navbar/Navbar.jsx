@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSite } from '../../context/SiteContext';
 import { getLenis } from '../../animations/smooth-scroll/LenisScroll';
 import productService from '../../services/productService';
+import { assetUrl } from '../../utils/helpers';
 
 // line icons for the Products mega menu, one per 3D object type of a category (Admin -> Categories)
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -28,13 +29,26 @@ const Arrow = () => (
 const PhoneIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
 );
+const DownloadIcon = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+);
+
+// catalogue PDF from Admin -> General & Logo (falls back to the brochure bundled in /public).
+// Uploaded files live on the API server: ?download=1 makes it send the file as a download.
+const CAT_FILE = 'Spoonly-Catalogue.pdf';
+const catalogHref = (url) => {
+  if (!url) return '';
+  if (String(url).startsWith('/uploads/')) return `${assetUrl(url)}?download=1&name=${CAT_FILE}`;
+  return url;
+};
+
 const MailIcon = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
 );
 
 // One navbar for every page.
-// Desktop (> 900px): logo | links | "Get a quote" button. Hides on scroll-down, comes back on scroll-up.
-// Phone / tablet (<= 900px): slim glass bar with logo + "Menu" pill button.
+// Desktop (> 900px): slim white bar: logo | links | Catalogue + Get a quote. Hides on scroll-down, back on scroll-up.
+// Phone / tablet (<= 900px): logo + catalogue icon + "Menu" button.
 //   The menu opens as a small floating dark-green card (size can be changed in navbar.css).
 export default function Navbar() {
   const { siteName, logo, headerMenu, settings } = useSite();
@@ -120,6 +134,9 @@ export default function Navbar() {
   const close = () => setOpen(false);
   const phone = settings.contact_phone;
   const email = settings.contact_email;
+  const catHref = catalogHref(settings.catalog_pdf);
+  const catLabel = settings.catalog_label || 'Catalogue';
+  const catProps = { href: catHref, download: CAT_FILE, target: '_blank', rel: 'noopener noreferrer' };
 
   return (
     <>
@@ -149,14 +166,18 @@ export default function Navbar() {
           </nav>
 
           <div className="sx-actions">
-            {phone && (
-              <a className="sx-call" href={`tel:${String(phone).replace(/[^+\d]/g, '')}`} aria-label={`Call ${phone}`}>
-                <span className="sx-call-ic"><PhoneIcon /></span>
-                <span className="sx-call-txt"><small>Call us</small>{phone}</span>
+            {catHref && (
+              <a className="sx-cat" {...catProps} aria-label={`Download ${catLabel} (PDF)`}>
+                <span className="sx-cat-ic"><DownloadIcon /></span>
+                <span className="sx-cat-txt">{catLabel}</span>
               </a>
             )}
-            <Link className="sx-cta" to="/contact"><span>Get a quote</span> <i className="sx-cta-ic"><Arrow /></i></Link>
+            <Link className="sx-cta" to="/contact"><span>Get a quote</span><Arrow /></Link>
           </div>
+
+          {catHref && (
+            <a className="sx-m-cat" {...catProps} aria-label={`Download ${catLabel} (PDF)`}><DownloadIcon /></a>
+          )}
 
           <button type="button" className="sx-menu-btn" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="sx-drawer">
             <span className="sx-menu-txt">Menu</span>
@@ -164,7 +185,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Products mega menu (desktop) */}
+        {/* Products menu (desktop): compact list, icon + name only */}
         {cats.length > 0 && (
           <div className={`sx-mega ${mega ? 'open' : ''}`} onMouseEnter={openMega} onMouseLeave={closeMega} aria-hidden={!mega}>
             <div className="sx-mega-in">
@@ -177,22 +198,12 @@ export default function Navbar() {
                   {cats.slice(0, 9).map((c, i) => (
                     <Link key={c.id} to={`/products?category=${c.slug}`} className="sx-mega-item" style={{ '--i': i }} tabIndex={mega ? 0 : -1}>
                       <span className={`sx-mega-ic c${i % 3}`}><CatIcon kind={c.model_3d} /></span>
-                      <span className="sx-mega-txt">
-                        <b>{c.name}</b>
-                        {c.description && <small>{c.description}</small>}
-                      </span>
+                      <span className="sx-mega-txt"><b>{c.name}</b></span>
                       <span className="sx-mega-arr" aria-hidden="true"><Arrow /></span>
                     </Link>
                   ))}
                 </div>
               </div>
-              <Link to="/contact" className="sx-mega-promo" tabIndex={mega ? 0 : -1}>
-                <span className="sx-mega-tag">Bulk &amp; custom orders</span>
-                <b>Your logo on every cup.</b>
-                <small>Tell us what you need, we send a quote within 24 hours.</small>
-                <span className="sx-mega-chips"><i>Custom print</i><i>Bulk pricing</i><i>24h quote</i></span>
-                <span className="sx-mega-go">Get a quote <Arrow /></span>
-              </Link>
             </div>
           </div>
         )}
@@ -222,6 +233,9 @@ export default function Navbar() {
 
           <div className="sx-p-foot" style={{ '--i': headerMenu.length }}>
             <Link to="/contact" className="sx-p-btn" tabIndex={open ? 0 : -1}>Get a quote <Arrow /></Link>
+            {catHref && (
+              <a className="sx-p-btn sx-p-cat" {...catProps} tabIndex={open ? 0 : -1}><DownloadIcon /> Download {catLabel.toLowerCase()}</a>
+            )}
 
             {(phone || email) && (
               <div className="sx-p-contact">

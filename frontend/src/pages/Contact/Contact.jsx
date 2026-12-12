@@ -96,7 +96,8 @@ export default function Contact() {
   const offices = getOffices(s);
   const office = offices[Math.min(oi, offices.length - 1)] || {};
   const rows = [
-    office.phone && { k: 'Call us', v: office.phone, href: telHref(office.phone), icon: I.phone },
+    // the main office (Spoonly, India) number is the customer care line
+    office.phone && { k: office.key === 'o1' ? 'Customer Care' : 'Call us', v: office.phone, href: telHref(office.phone), icon: I.phone },
     hasWhatsApp && { k: 'WhatsApp', v: 'Chat with us', href: waLink('Hi SPOONLY, I would like to know more.'), icon: I.wa, ext: true },
     office.email && { k: 'Email us', v: office.email, href: `mailto:${office.email}`, icon: I.mail },
     office.address && { k: 'Visit us', v: office.address, icon: I.pin },

@@ -37,7 +37,6 @@
 .pr-cell .pcard { flex: 1; }
 @keyframes pr-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 /* fine index number on every photo */
-.pr-cell .pcard-media::before { content: counter(pr, decimal-leading-zero); position: absolute; right: 12px; top: 10px; z-index: 2; font: 500 0.78rem var(--font-display); letter-spacing: 0.12em; color: color-mix(in srgb, var(--forest) 55%, transparent); }
 .pr-skel { aspect-ratio: 3 / 4; background: linear-gradient(100deg, color-mix(in srgb, var(--char) 5%, #fff) 30%, color-mix(in srgb, var(--char) 11%, #fff) 50%, color-mix(in srgb, var(--char) 5%, #fff) 70%) 0 0 / 250% 100%; animation: pr-shim 1.4s linear infinite; animation-delay: calc(var(--i) * 80ms); }
 @keyframes pr-shim { to { background-position: -150% 0; } }
 .pr-empty { display: grid; gap: 6px; justify-items: center; padding: 80px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line); }
@@ -83,9 +82,6 @@
 .pdx-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .pdx-media { position: sticky; top: calc(var(--nav-h) + 24px); max-width: 540px; }
 .pdx-grid > .pr-skel { aspect-ratio: 1 / 1; }
-.pdx-switch { display: inline-flex; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-btn); overflow: hidden; }
-.pdx-switch button { padding: 9px 20px; background: none; border: 0; font: 600 0.85rem var(--font-display); color: var(--muted); cursor: pointer; transition: background 0.3s, color 0.3s; }
-.pdx-switch button.is-on { background: var(--forest); color: #fff; }
 
 .pdx-info { display: flex; flex-direction: column; gap: 16px; }
 .pdx-tag { color: color-mix(in srgb, var(--forest) 80%, #fff); }

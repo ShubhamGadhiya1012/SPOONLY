@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Package, Newspaper, Inbox, FileText, Users, MessageSquareQuote, Image, Tags } from 'lucide-react';
+import { Package, Newspaper, Inbox, FileText, LayoutList, MessageSquareQuote, Image, Tags } from 'lucide-react';
 import api, { getErrorMessage } from '../../services/api';
 import StatCard from '../../components/common/StatCard';
 import Loader from '../../components/common/Loader';
@@ -43,7 +43,7 @@ export default function Dashboard() {
         <StatCard icon={Inbox} label={`Messages (${data.unreadContacts} new)`} value={c.contacts} to="/contacts" color="orange" />
         <StatCard icon={FileText} label="Pages" value={c.pages} to="/pages" color="green" />
         <StatCard icon={MessageSquareQuote} label="Testimonials" value={c.testimonials} to="/testimonials" color="teal" />
-        <StatCard icon={Users} label="Team members" value={c.team} to="/team" color="teal" />
+        <StatCard icon={LayoutList} label="Item details" value={c.item_details} to="/item-details" color="teal" />
         <StatCard icon={Image} label="Media files" value={c.media} to="/media" color="green" />
       </div>
 

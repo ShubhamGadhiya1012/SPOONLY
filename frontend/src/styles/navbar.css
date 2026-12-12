@@ -3,62 +3,95 @@
    Colours come from variables.css, so Admin -> Theme & Fonts still controls them.
    ===================================================================== */
 
-/* ---------- top bar ---------- */
+/* ---------- top bar (slim, white, full width) ---------- */
 .sx-nav {
   position: fixed; inset: 0 0 auto 0; z-index: 200;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
-  border-bottom: 1px solid transparent;
-  transition: transform 0.5s var(--ease), background 0.3s, box-shadow 0.3s, border-color 0.3s;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid color-mix(in srgb, var(--forest) 8%, transparent);
+  transition: transform 0.45s var(--ease), background 0.3s, box-shadow 0.3s;
   will-change: transform;
 }
 .sx-nav.is-scrolled {
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--char) 55%, transparent);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  box-shadow: 0 12px 30px -24px color-mix(in srgb, var(--char) 60%, transparent);
 }
 .sx-nav.is-hidden { transform: translateY(-110%); }
 
 .sx-nav-in {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center;
-  gap: clamp(20px, 3vw, 48px);
-  height: var(--nav-h); max-width: 1680px; margin: 0 auto;
-  padding: 0 clamp(18px, 4vw, 56px);
+  gap: 24px; height: var(--nav-h); max-width: 1280px; margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  transition: height 0.35s var(--ease);
 }
 .sx-logo { display: inline-flex; align-items: center; }
-.sx-logo img { height: 44px; width: auto; transition: height 0.3s var(--ease); }
-.sx-nav.is-scrolled .sx-logo img { height: 40px; }
+.sx-logo img { height: 42px; width: auto; display: block; transition: height 0.35s var(--ease); }
 
 /* ---------- desktop links ---------- */
-.sx-links { display: flex; align-items: center; justify-content: center; gap: clamp(26px, 3.4vw, 54px); }
+.sx-links { position: relative; display: flex; align-items: center; justify-content: center; gap: 2px; }
 .sx-links a {
-  position: relative; padding: 8px 0; font-size: 15px; font-weight: 500; letter-spacing: 0.01em;
-  color: var(--text); transition: color 0.2s;
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 14px; font-size: 14.5px; font-weight: 500; letter-spacing: 0.005em;
+  color: var(--text); white-space: nowrap; transition: color 0.2s;
 }
-/* one indicator that slides from link to link (Navbar.jsx moves it) */
-.sx-links { position: relative; }
+.sx-links a svg { opacity: 0.6; transition: transform 0.3s var(--ease); }
+.sx-links a.is-open svg { transform: rotate(180deg); }
+.sx-links a:hover, .sx-links a:focus-visible, .sx-links a.active { color: var(--forest); }
+.sx-links a.active { font-weight: 600; }
+/* one underline that slides from link to link (Navbar.jsx moves it) */
 .sx-ind {
-  position: absolute; left: 0; bottom: 2px; height: 2px; width: 0; opacity: 0; pointer-events: none;
-  background: var(--green);
-  transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 0; opacity: 0; pointer-events: none;
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s;
 }
-.sx-links a.active { color: var(--forest); font-weight: 600; }
+.sx-ind::after { content: ''; position: absolute; left: 14px; right: 14px; top: 0; bottom: 0; border-radius: 2px; background: var(--green); }
 
-.sx-actions { display: flex; align-items: center; }
-.sx-cta {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px 0 26px;
-  border-radius: var(--radius-btn); background: var(--forest); color: #fff;
-  font: 600 14px var(--font-display); white-space: nowrap;
-  transition: background 0.25s, color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+/* ---------- right side: Catalogue + Get a quote ---------- */
+.sx-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.sx-cat, .sx-cta {
+  display: inline-flex; align-items: center; justify-content: center; height: 40px;
+  border-radius: var(--radius-btn); font-family: var(--font-display); white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
 }
+/* Catalogue: icon tile + two-line label, quiet next to the solid "Get a quote" */
+.sx-cat {
+  gap: 10px; padding: 4px 14px 4px 4px; color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 4%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
+}
+.sx-cat-ic {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border-radius: max(calc(var(--radius-btn) - 3px), 0px);
+  background: var(--green-soft); color: var(--forest);
+  transition: background 0.25s, color 0.25s;
+}
+.sx-cat-ic svg { transition: transform 0.35s var(--ease); }
+.sx-cat-txt { font-size: 13.5px; font-weight: 600; letter-spacing: 0.005em; }
+.sx-cat:hover {
+  border-color: color-mix(in srgb, var(--forest) 45%, transparent); background: var(--paper);
+  box-shadow: 0 10px 22px -16px color-mix(in srgb, var(--forest) 70%, transparent); transform: translateY(-1px);
+}
+.sx-cat:hover .sx-cat-ic { background: var(--forest); color: #fff; }
+.sx-cat:hover .sx-cat-ic svg { transform: translateY(2px); }
+.sx-cta { gap: 8px; padding: 0 18px; font-size: 13.5px; font-weight: 600; background: var(--forest); color: #fff; border: 1px solid var(--forest); }
 .sx-cta svg { transition: transform 0.3s var(--ease); }
-.sx-cta:hover { background: var(--green); color: var(--on-green); transform: translateY(-1px); box-shadow: 0 12px 26px -14px var(--glow-green); }
+.sx-cta:hover { background: color-mix(in srgb, var(--forest) 85%, var(--green)); transform: translateY(-1px); box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--forest) 80%, transparent); }
 .sx-cta:hover svg { transform: translateX(3px); }
+
+/* catalogue icon button (phone / tablet bar only) */
+.sx-m-cat {
+  display: none; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid color-mix(in srgb, var(--forest) 20%, transparent); border-radius: var(--radius-btn);
+  color: var(--forest); background: var(--paper); -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.sx-m-cat svg { width: 18px; height: 18px; }
+.sx-m-cat:active { transform: scale(0.95); }
 
 /* ---------- menu button (phone / tablet only) ---------- */
 .sx-menu-btn {
   display: none; align-items: center; justify-content: center; gap: 12px;
-  height: 44px; padding: 0 16px 0 18px; border: 0; cursor: pointer;
+  height: 40px; padding: 0 16px 0 18px; border: 0; cursor: pointer;
   border-radius: var(--radius-btn); background: var(--forest); color: #fff;
   font: 600 13px var(--font-display); letter-spacing: 0.14em; text-transform: uppercase;
   -webkit-tap-highlight-color: transparent;
@@ -107,7 +140,7 @@
 .sx-panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--stripe); }
 
 .sx-p-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 8px; }
-.sx-p-logo img { height: 28px; width: auto; display: block; filter: brightness(0) invert(1); }
+.sx-p-logo img { height: 34px; width: auto; display: block; filter: brightness(0) invert(1); }
 .sx-close {
   display: grid; place-items: center; width: 36px; height: 36px; cursor: pointer;
   border: 1px solid var(--forest-line); border-radius: var(--radius-btn);
@@ -156,141 +189,53 @@
 .sx-p-contact a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .sx-p-contact svg { flex: none; color: var(--lime); }
 
-/* ---------- phone / tablet: switch to menu button ---------- */
+/* "Download catalogue" in the mobile menu: outline version of the green button */
+.sx-p-cat { background: transparent; color: #fff; border: 1px solid var(--forest-line); }
+.sx-p-cat svg { color: var(--lime); }
+.sx-p-cat:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- phone / tablet: logo | catalogue icon | menu ---------- */
 @media (max-width: 900px) {
-  .sx-nav-in { grid-template-columns: 1fr auto; gap: 12px; }
+  .sx-nav-in { grid-template-columns: 1fr auto auto; gap: 8px; }
   .sx-links, .sx-actions { display: none; }
   .sx-menu-btn { display: inline-flex; }
+  .sx-m-cat { display: grid; background: var(--green-soft); border-color: transparent; }
 }
 @media (max-width: 600px) {
-  .sx-logo img, .sx-nav.is-scrolled .sx-logo img { height: 40px; }
+  .sx-logo img { height: 38px; }
   /* icon-only button on phones = smaller, cleaner bar */
-  .sx-menu-btn { width: 42px; height: 42px; padding: 0; }
+  .sx-menu-btn { width: 40px; padding: 0; }
   .sx-menu-txt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sx-nav, .sx-panel, .sx-scrim, .sx-p-link, .sx-p-foot { transition-duration: 0.01s; transition-delay: 0s !important; }
 }
 
-/* =====================================================================
-   PREMIUM LAYER (desktop + phone)
-   ===================================================================== */
 /* entrance */
 @keyframes sx-drop { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sx-rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
-.sx-nav { animation: sx-drop 0.9s var(--ease) backwards; } /* backwards: does not fight the hide-on-scroll transform */
-.sx-links a, .sx-actions, .sx-logo { animation: sx-rise 0.7s var(--ease) backwards; animation-delay: calc(0.25s + var(--i, 0) * 0.06s); }
-.sx-actions { --i: 7; }
-
-/* slimmer once you scroll */
-.sx-nav-in { transition: height 0.4s var(--ease); }
-.sx-nav.is-scrolled .sx-nav-in { height: calc(var(--nav-h) - 10px); }
-
-/* CTA: light sweep on hover */
-.sx-cta { position: relative; overflow: hidden; isolation: isolate; }
-.sx-cta::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-120%); transition: transform 0.8s var(--ease);
-}
-.sx-cta:hover::before { transform: translateX(120%); }
-
-.sx-nav .sx-links a, .sx-nav .sx-logo img { transition: color 0.3s, height 0.3s var(--ease); }
-
+.sx-nav { animation: sx-drop 0.7s var(--ease) backwards; } /* backwards: does not fight the hide-on-scroll transform */
 @media (prefers-reduced-motion: reduce) {
-  .sx-nav, .sx-links a, .sx-actions, .sx-logo { animation: none; }
+  .sx-nav { animation: none; }
   .sx-ind { transition: none; }
 }
 
 /* =====================================================================
-   DESKTOP: floating glass bar, sliding pill, Products mega menu
-   (phones / tablets keep the bar above)   --nav-r = corner radius of the bar
+   DESKTOP: slimmer once you scroll + Products mega menu
    ===================================================================== */
 /* the Products mega menu exists only on desktop; phones / tablets use the menu drawer */
 .sx-mega { display: none; }
 
 @media (min-width: 901px) {
+  .sx-nav { --nav-r: 14px; }
+  .sx-nav-in { height: var(--nav-h); grid-template-columns: 1fr auto 1fr; } /* links always stay in the exact centre */
+  .sx-logo img { height: 48px; }
+  .sx-nav.is-scrolled .sx-nav-in { height: 56px; }
+  .sx-nav.is-scrolled .sx-logo img { height: 42px; }
   .sx-mega { display: block; }
-  .sx-nav {
-    --nav-r: 18px;
-    background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
-    border: 0; box-shadow: none; padding-top: 14px; pointer-events: none;
-  }
-  .sx-nav.is-scrolled { background: transparent; box-shadow: none; }
-  .sx-nav.is-hidden { transform: translateY(-130%); }
-  .sx-nav-in, .sx-mega { pointer-events: auto; }
-
-  /* the floating bar */
-  .sx-nav-in {
-    position: relative; height: 66px; max-width: 1240px; width: calc(100% - 48px);
-    padding: 0 10px 0 22px; gap: 24px; border-radius: var(--nav-r);
-    grid-template-columns: 1fr auto 1fr; /* links always stay in the exact centre */
-    background: color-mix(in srgb, #fff 90%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 1px 2px rgba(15, 61, 36, 0.06),
-      0 20px 50px -24px rgba(15, 61, 36, 0.35);
-    transition: max-width 0.6s var(--ease), height 0.45s var(--ease), box-shadow 0.4s, background 0.4s;
-  }
-  .sx-nav.is-scrolled .sx-nav-in {
-    height: 58px; max-width: 1120px;
-    background: color-mix(in srgb, #fff 95%, transparent);
-    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 61, 36, 0.08), 0 26px 60px -24px rgba(15, 61, 36, 0.45);
-  }
-  .sx-logo img { height: 54px; }
-  .sx-nav.is-scrolled .sx-logo img { height: 46px; }
-
-  /* links in a soft track, a dark pill slides behind the one you point at */
-  .sx-links {
-    justify-self: center; gap: 2px; padding: 5px; border-radius: calc(var(--nav-r) - 4px);
-    background: color-mix(in srgb, var(--forest) 5%, transparent);
-  }
-  .sx-links a {
-    z-index: 1; display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 18px; font-size: 14.5px; font-weight: 500; color: var(--text);
-    border-radius: calc(var(--nav-r) - 8px); transition: color 0.35s var(--ease);
-  }
-  .sx-links a svg { transition: transform 0.35s var(--ease); opacity: 0.7; }
-  .sx-links a.is-open svg { transform: rotate(180deg); }
-  .sx-links a.active { color: #fff; font-weight: 600; }
-  .sx-links a:hover, .sx-links a:focus-visible { color: #fff; }
-  .sx-links:hover a.active:not(:hover) { color: var(--text); font-weight: 500; }
-  .sx-ind {
-    top: 5px; bottom: 5px; height: auto; z-index: 0; border-radius: calc(var(--nav-r) - 8px);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--forest) 88%, var(--green)), var(--forest));
-    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--forest) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s;
-  }
-
-  /* call: an icon that opens up to show the number */
-  .sx-actions { gap: 10px; justify-self: end; }
-  .sx-call {
-    display: inline-flex; align-items: center; height: 46px; padding: 4px; border-radius: 999px;
-    color: var(--forest); background: color-mix(in srgb, var(--forest) 6%, transparent);
-    transition: background 0.3s, padding 0.5s var(--ease);
-  }
-  .sx-call-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px -6px rgba(15, 61, 36, 0.5); flex: none; }
-  .sx-call-ic svg { animation: sx-ring 3.6s ease-in-out infinite; }
-  .sx-call-txt { display: grid; max-width: 0; overflow: hidden; white-space: nowrap; font: 600 13.5px/1.15 var(--font-display); transition: max-width 0.6s var(--ease), margin 0.5s var(--ease), opacity 0.3s; opacity: 0; }
-  .sx-call-txt small { font: 500 10.5px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .sx-call:hover { background: color-mix(in srgb, var(--green) 18%, transparent); }
-  .sx-call:hover .sx-call-txt { max-width: 180px; margin: 0 14px 0 10px; opacity: 1; }
-  @keyframes sx-ring { 0%, 86%, 100% { transform: none; } 88% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } 92% { transform: rotate(-10deg); } 94% { transform: rotate(6deg); } }
-
-  /* CTA: dark pill + round lime arrow that turns */
-  .sx-cta {
-    min-height: 46px; padding: 0 5px 0 22px; gap: 14px; border-radius: calc(var(--nav-r) - 6px);
-    background: var(--forest); color: #fff; font-size: 14px;
-  }
-  .sx-cta-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: calc(var(--nav-r) - 9px); background: var(--lime); color: var(--forest); font-style: normal; transition: transform 0.5s var(--ease), background 0.3s; }
-  .sx-cta:hover { background: color-mix(in srgb, var(--forest) 85%, var(--green)); color: #fff; transform: translateY(-1px); box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--forest) 80%, transparent); }
-  .sx-cta:hover .sx-cta-ic { transform: rotate(-45deg); background: #fff; }
-  .sx-cta:hover svg { transform: none; }
 
   /* ---------- Products mega menu ---------- */
   .sx-mega {
-    position: absolute; left: 50%; top: calc(100% + 10px); width: min(1120px, calc(100vw - 48px));
+    position: absolute; left: 50%; top: calc(100% + 8px); width: min(1120px, calc(100vw - 48px));
     transform: translate(-50%, -10px) scale(0.98); transform-origin: 50% 0;
     opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease), transform 0.5s var(--ease), visibility 0s 0.35s;
   }
@@ -360,11 +305,33 @@
   .sx-mega-go svg { transition: transform 0.35s var(--ease); }
   .sx-mega-promo:hover .sx-mega-go svg { transform: translateX(4px); }
 }
-@media (min-width: 901px) and (max-width: 1150px) {
-  .sx-links a { padding: 9px 12px; }
-  .sx-call { display: none; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .sx-nav-in { gap: 14px; }
+  .sx-links a { padding: 8px 10px; }
+  .sx-ind::after { left: 10px; right: 10px; }
+  .sx-cat { padding: 4px; }   /* icon tile only */
+  .sx-cat-txt { display: none; }
+  .sx-logo img { height: 44px; }
   .sx-mega-in { grid-template-columns: minmax(0, 1fr) 240px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sx-call-ic svg { animation: none; }
+
+/* ---------- compact Products menu: icon + name only, no promo card ---------- */
+@media (min-width: 901px) {
+  .sx-mega { width: min(740px, calc(100vw - 48px)); }
+  .sx-mega-in { grid-template-columns: 1fr; padding: 6px; background: #fff; }
+  .sx-mega-cats { padding: 12px 10px 8px; }
+  .sx-mega-head { margin: 0 6px 8px; padding: 0 0 10px !important; }
+  .sx-mega-head span { font-size: 10.5px; letter-spacing: .16em; }
+  .sx-mega-head a { padding: 5px 10px; font-size: 12.5px; }
+  .sx-mega-grid { gap: 2px; }
+  .sx-mega-item { align-items: center; gap: 10px; padding: 8px 10px; }
+  .sx-mega-ic { width: 36px; height: 36px; border-radius: 10px; }
+  .sx-mega-ic svg { width: 20px; height: 20px; }
+  .sx-mega-txt { padding-right: 18px; }
+  .sx-mega-txt b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sx-mega-arr { top: 50%; right: 8px; width: 22px; height: 22px; margin-top: -11px; }
+  .sx-mega-arr svg { width: 11px; height: 11px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .sx-mega-in { grid-template-columns: 1fr; }
 }

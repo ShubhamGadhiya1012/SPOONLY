@@ -28,8 +28,8 @@ export const parseSpecs = (text = '') =>
 
 // the two offices (Admin -> Settings -> Contact). Office 2 shows only when it has an address.
 export const getOffices = (s = {}) => [
-  { key: 'o1', label: s.office1_label || 'India', address: s.contact_address, phone: s.contact_phone, email: s.contact_email },
-  { key: 'o2', label: s.office2_label || 'USA', address: s.office2_address, phone: s.office2_phone, email: s.office2_email },
+  { key: 'o1', label: s.office1_label || 'India', address: s.contact_address, phone: s.contact_phone, email: s.contact_email, website: s.office1_website },
+  { key: 'o2', label: s.office2_label || 'USA', address: s.office2_address, phone: s.office2_phone, email: s.office2_email, website: s.office2_website },
 ].filter((o) => o.address || o.phone || o.email);
 export const telHref = (n = '') => `tel:${String(n).replace(/[^\d+]/g, '')}`;
 
